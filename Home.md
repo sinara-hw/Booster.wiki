@@ -25,6 +25,11 @@ The project was moved from here https://github.com/m-labs/sinara/wiki/Booster.
 - Remote shut down of individual channels via Ethernet, for example to avoid power dissipation from unused channels.
 - Each channel is an independent unit for easy field replacement
 
+## Interlocks
+
+Booster supports the following interlocks:
+1. Each amplifier channel has a fast interlock for the input and output reflected power. These interlocks are implemented in hardware, but have user-adjustable thresholds.
+2. 
 ## Firmware Update
 ### Linux 
 
