@@ -26,40 +26,44 @@ Booster is an eight channel RF power amplifier, providing up to 5W of RF between
 
 ## Interlocks
 
-Booster uses a series of interlocks to protect both itself and the loads it drives from fault conditions. If any of these interlocks trip the input RF is disconnected from the amplifier and redirected to an internal 50 ohm load, and the amplifier power stage is shut down. When the interlock is cleared -- either by pressing the "interlock rest" button or via the remote programming interface -- the power stage is first reenabled before reconnecting the input RF.
+### Overview
 
-The **input and output RF powers** are interlocked using fast (ns) hardware interlocks. The threshold for the output power interlock is user-adjustable via the remote programming interface to protect sensitive loads, which cannot tolerate Booster's full output power. The input power interlock has a fixed threshold, used to protect Booster itself.
+Booster uses a series of interlocks to protect both itself and the loads it drives from fault conditions.
 
+There are two classes of interlock, both acting on a per-channel basis: *overloads*, caused by excessive input or output forwards/reflected power, and *device errors*, caused by excessive temperature or current draw.
 
-- **PA bias current** bias current for each power amplifier is hard-coded threshold in software
-- **Temperature** each channel.The temperature of each amplifier channel is monitored by software. If it exceeds a (hard-coded) maximum value then the channel is shut down (bias current cut off and switch closed)
-- **Output reverse power** -  The output reverse power is monitored by ADCs. There will be a software interlock used to limit it. 
+When an overload is detected the input RF is disconnected from the amplifier and redirected to an internal 50 ohm load. In case of an error, the input RF is disconnected and the amplifier power stage is shut down. Once an interlock has tripped, it must be manually cleared to resume normal operation, either by pressing the "interlock rest" button or via the remote programming interface. When error conditions are cleared, the power stage is first re-enabled before reconnecting the input RF.
 
-If any of these interlocks trip, the input switch is shut off (input disconnected) and the power FET bias current/voltage is shut off.
+The interlock status is displayed on the front panel LEDs as follows:
+- All LEDs off - the channel has been disabled either via software or by pressing the `standby` button
+- OK - the channel is enabled and operating normally
+- OVERLOAD - one of the power interlocks has tripped and the input RF has been disconnected
+- ERROR - an error condition has been detected and that the input RF has been disconnected and the channel shut down
+
+### Overloads
+
+The input and output RF powers are interlocked using fast (ns) hardware interlocks. The output reverse power is interlocked in software on the microprocessor. The threshold for the output power interlock is user-adjustable via the remote programming interface to allow protection of sensitive loads, which cannot tolerate Booster's full output power. The input and reverse output power interlocks have fixed thresholds chosen to protect Booster from damage.
 
 ## Remote programming interface
 
-Booster provides a SCPI-like remote programming interface over ethernet similar.
+### Overview
+
+Booster provides a SCPI-like remote programming interface over Ethernet.
 
 - All commands must be terminated with a new line (`\n`) character
-- `?` denotes a query that expects a response from the device
-- Booster responds to all non-query commands with either `OK` or an error string
-- Capital letters denote a part of the command that must be specified, lower case letters are optional. Commands are case insensitive. For example `INTERLOCK:INPUT 0 -5', 'int:inp 0 -5' and 'INT:INP 0 -5' are all equivalent
+- Booster responds to all commands. Commands containing a `?` query Booster for information, other commands are acknowledged with the response `OK`. An error string is returned in case of a programming error, such as a malformed command
+- Capital letters denote a part of the command that must be specified, lower case letters are optional. Commands are case insensitive. For example `INTERLOCK:POWER 0 -5', 'int:pow 0 -5' and 'INT:POW 0 -5' are all equivalent
 - Triangular brackets denote a named parameter, which should be substituted for a value when forming the command
 - `|` denotes a choice between two different parameters
  
-Commands:
-- `*IDN?` returns a device ID string, including the hardware and firmware revision numbers
-- `INTerlock:INPut <channel> <power>` max input power in dBm, e.g. `INT:INP 0 -5` to set the input power interlock threshold for channel 0 to -5dBm. If the threshold is above a hard-coded (please document what the threshold is) maximum, an error is returned and the threshold is not adjusted.
-`INTerlock:INPut? <channel>` returns the input power interlock threshold for a given channel in dBm. 
-- `INTerlock:OUTput <channel> <power>' max output power in dBm e.g. 'INT:OUT 0 33` to set the output power interlock threshold for channel 0 to 33dBm. If the threshold is above a hard-coded (please document what this max is) maximum, an error is returned and the threshold is not adjusted.
-- `INTerlock:OUTput? <channel>` returns the output forward power interlock threshold
-- ~`INTerlock:SAVe' save all interlock thresholds to non-volatile memory.~
-- `INTerlock:REVerse <channel> <power>' max output reverse power in dBm e.g. 'INT:REV 0 33` to set the output reverse power interlock threshold for channel 0 to 33dBm. If the threshold is above a hard-coded (please document what this max is) maximum, an error is returned and the threshold is not adjusted.
-- `INTerlock:REVerse? <channel>` returns the output reverse power interlock threshold
-- `INTerlock:STAtus? ALL|<channel>' returns the interlock status (`1` or `0`) for either 1 channel or for all channels (and-ed together).
+### Commands
+- `*IDN?` returns a device ID string containing hardware and firmware revision information
+- `INTerlock:POWer <channel> <power>` output forwards power interlock threshold in dBm e.g. 'INT:POW 0 33` sets the output forwards power interlock threshold for channel 0 to 33dBm. The threshold must lie between the range **[?, ?]** otherwise an error is returned and the threshold is not adjusted. All updates to the interlock threshold are saved to non-volatile memory and retained across reboots of the device.
+- `INTerlock:POWer? <channel>` returns the output forward power interlock threshold for a channel
+- `INTerlock:STAtus? ALL|<channel>` returns the interlock status for either a single channel or for all channels (and-ed together). Response is `ERROR` if the interlock has tripped, otherwise `OK`.
+- 
 - `INTerlock:CLEar ALL|<channel>` resets the interlock for either a given channel or for all channels
-- `MEAsure:TEMperature? <channel>` returns the temperature for a given channel in C
+- `MEAsure:TEMperature? <channel>` returns the temperature of a given channel in C
 - `MEAsure:CURrent? <channel>` returns the bias current for a given channel in amps
 - `MEAsure:VOLtage? <channel>` returns the bias voltage for a given channel in volts
 - `MEAsure:INPut? <channel>` returns the input power for a given channel
