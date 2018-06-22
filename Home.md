@@ -1,5 +1,4 @@
-Booster is an eight channel RF power amplifier, providing up to 4W (1dB compression) between 40MHz and 500MHz. Mounted in a compact 2U thick 19'' chassis, it is optimised for low cost and low power consumption, while providing good RF performance. It provides full interlocking and logging via a flexible ethernet-based remote interface.
-The project was moved from here https://github.com/m-labs/sinara/wiki/Booster.
+Booster is an eight channel RF power amplifier, providing up to 5W of RF between 40MHz and 500MHz. Mounted in a compact 2U high 19'' chassis, it is optimised for low cost and low power consumption, while providing good RF performance. It provides full interlocking and logging via a flexible ethernet-based remote interface.
  
 ![Design mock up](https://user-images.githubusercontent.com/4325054/38627572-95010588-3daf-11e8-8bf5-b8bc6880e9ab.jpg)
 ![mechanical design](https://github.com/m-labs/sinara/blob/master/Drawings/8CHPA..JPG)
@@ -27,9 +26,16 @@ The project was moved from here https://github.com/m-labs/sinara/wiki/Booster.
 
 ## Interlocks
 
-Booster supports the following interlocks:
-1. Each amplifier channel has a fast interlock for the input and output reflected power. These interlocks are implemented in hardware, but have user-adjustable thresholds.
-2. 
+Booster uses a series of interlocks to protect itself and the loads it drives from fault conditions. If any of these interlocks trip the input RF is disconnected from the amplifier and redirected to an internal 50 ohm load, and the amplifier and the power stage is shut down. When the interlock is cleared, the power stage is first reenabled before reconnecting the input RF.
+
+The **input and output RF powers** are interlocked using fast (ns) hardware interlocks. The threshold for the output interlock is user-adjustable via ethernet, to allow protecting sensitive loads which cannot tolerate Booster's full output power, while the input power has a fixed threshold use to protect Booster itself.
+
+- **PA bias current** bias current for each power amplifier is hard-coded threshold in software
+- **Temperature** each channel.The temperature of each amplifier channel is monitored by software. If it exceeds a (hard-coded) maximum value then the channel is shut down (bias current cut off and switch closed)
+- **Output reverse power** -  The output reverse power is monitored by ADCs. There will be a software interlock used to limit it. 
+
+If any of these interlocks trip, the input switch is shut off (input disconnected) and the power FET bias current/voltage is shut off.
+
 ## Firmware Update
 ### Linux 
 
@@ -63,17 +69,3 @@ Feature/0xFFFF0000/01*004 e", serial="377533563436"
 * In **Upgrade or Verify Action** click **Choose** and select firmware update file
 * Click **Yes** in dialog box
 * Wait for operation to complete, then remove jumper and reboot device
-
-## SCPI Network commands
-
-* **CHANnel:ENABle <mask>** - enable power for selected channel (channel mask is binary representation for each channel eg. 00000011 = 3 enables channel 0 and 1)
-* **CHANnel:DISABle <mask>** - disable power for selected channel (channel mask is binary representation for each channel eg. 00000011 = 3 enables channel 0 and 1)
-* **CHANnel:START <mask>** - enable input switch for selected channel (channel mask is binary representation for each channel eg. 00000011 = 3 enables channel 0 and 1)
-* **CHANnel:STOP <mask>** - disable input switch for selected channel (channel mask is binary representation for each channel eg. 00000011 = 3 enables channel 0 and 1)
-* **CHANnel:STATus?** - return status code for each channel (bit mask)
-> enabled = 1  
-> switch enabled = 2  
-> channel alert = 4  
-> channel overvoltage = 8  
-* **CHANnel:MEASure:VOLTage?** - return RF power measurements for each channel (16 values = 2 per channel)
-* **CHANnel:MEASure:CURRent?** - return channel power measurements for negative voltage, 8V and 29V (24 values = 3 per channel)
