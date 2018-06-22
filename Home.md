@@ -58,7 +58,7 @@ Booster provides a SCPI-like remote programming interface over Ethernet.
  
 ### Commands
 - `*IDN?` returns a device ID string containing hardware and firmware revision information
-- `INTerlock:POWer <channel> <power>` output forwards power interlock threshold in dBm e.g. 'INT:POW 0 33` sets the output forwards power interlock threshold for channel 0 to 33dBm. The threshold must lie between 0dBm and 40dBm otherwise an error is returned and the threshold is not adjusted. All updates to the interlock threshold are saved to non-volatile memory and retained across reboots of the device.
+- `INTerlock:POWer <channel> <power>` output forwards power interlock threshold in dBm e.g. 'INT:POW 0 33` sets the output forwards power interlock threshold for channel 0 to 33dBm. The threshold must lie between 0dBm and 38dBm otherwise an error is returned and the threshold is not adjusted. All updates to the interlock threshold are saved to non-volatile memory and retained across reboots of the device.
 - `INTerlock:POWer? <channel>` returns the output forward power interlock threshold for a channel
 - `INTerlock:STAtus? ALL|<channel>` returns the interlock status for either a single channel or for all channels (and-ed together). Response is `ERROR` if the interlock has tripped, otherwise `OK`.
 - 
