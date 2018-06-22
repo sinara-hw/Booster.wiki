@@ -28,7 +28,8 @@ Booster is an eight channel RF power amplifier, providing up to 5W of RF between
 
 Booster uses a series of interlocks to protect both itself and the loads it drives from fault conditions. If any of these interlocks trip the input RF is disconnected from the amplifier and redirected to an internal 50 ohm load, and the amplifier power stage is shut down. When the interlock is cleared -- either by pressing the "interlock rest" button or via the remote programming interface -- the power stage is first reenabled before reconnecting the input RF.
 
-The **input and output RF powers** are interlocked using fast (ns) hardware interlocks. The threshold for the output interlock is user-adjustable via ethernet, to allow protecting sensitive loads which cannot tolerate Booster's full output power, while the input power has a fixed threshold use to protect Booster itself.
+The **input and output RF powers** are interlocked using fast (ns) hardware interlocks. The threshold for the output power interlock is user-adjustable via the remote programming interface to protect sensitive loads, which cannot tolerate Booster's full output power. The input power interlock has a fixed threshold, used to protect Booster itself.
+
 
 - **PA bias current** bias current for each power amplifier is hard-coded threshold in software
 - **Temperature** each channel.The temperature of each amplifier channel is monitored by software. If it exceeds a (hard-coded) maximum value then the channel is shut down (bias current cut off and switch closed)
