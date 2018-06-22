@@ -37,6 +37,41 @@ The **input and output RF powers** are interlocked using fast (ns) hardware inte
 
 If any of these interlocks trip, the input switch is shut off (input disconnected) and the power FET bias current/voltage is shut off.
 
+## Remote programming interface
+
+Booster provides a SCPI-like remote programming interface over ethernet similar.
+
+- All commands must be terminated with a new line (`\n`) character
+- `?` denotes a query that expects a response from the device
+- Booster responds to all non-query commands with either `OK` or an error string
+- Capital letters denote a part of the command that must be specified, lower case letters are optional. Commands are case insensitive. For example `INTERLOCK:INPUT 0 -5', 'int:inp 0 -5' and 'INT:INP 0 -5' are all equivalent
+- Triangular brackets denote a named parameter, which should be substituted for a value when forming the command
+- `|` denotes a choice between two different parameters
+ 
+Commands:
+- `*IDN?` returns a device ID string, including the hardware and firmware revision numbers
+- `INTerlock:INPut <channel> <power>` max input power in dBm, e.g. `INT:INP 0 -5` to set the input power interlock threshold for channel 0 to -5dBm. If the threshold is above a hard-coded (please document what the threshold is) maximum, an error is returned and the threshold is not adjusted.
+`INTerlock:INPut? <channel>` returns the input power interlock threshold for a given channel in dBm. 
+- `INTerlock:OUTput <channel> <power>' max output power in dBm e.g. 'INT:OUT 0 33` to set the output power interlock threshold for channel 0 to 33dBm. If the threshold is above a hard-coded (please document what this max is) maximum, an error is returned and the threshold is not adjusted.
+- `INTerlock:OUTput? <channel>` returns the output forward power interlock threshold
+- ~`INTerlock:SAVe' save all interlock thresholds to non-volatile memory.~
+- `INTerlock:REVerse <channel> <power>' max output reverse power in dBm e.g. 'INT:REV 0 33` to set the output reverse power interlock threshold for channel 0 to 33dBm. If the threshold is above a hard-coded (please document what this max is) maximum, an error is returned and the threshold is not adjusted.
+- `INTerlock:REVerse? <channel>` returns the output reverse power interlock threshold
+- `INTerlock:STAtus? ALL|<channel>' returns the interlock status (`1` or `0`) for either 1 channel or for all channels (and-ed together).
+- `INTerlock:CLEar ALL|<channel>` resets the interlock for either a given channel or for all channels
+- `MEAsure:TEMperature? <channel>` returns the temperature for a given channel in C
+- `MEAsure:CURrent? <channel>` returns the bias current for a given channel in amps
+- `MEAsure:VOLtage? <channel>` returns the bias voltage for a given channel in volts
+- `MEAsure:INPut? <channel>` returns the input power for a given channel
+- `MEAsure:OUTput? <channel>` returns the forward output power for a given channel
+- `MEAsure:REVerse? <channel>` returns the output reverse power for a given channel
+- `CHAnnel:ENAble ALL|<channel> <enabled>` enables/disables (`1` or `0`) the power FET bias current/voltage for a given channel or for all channels
+- `CHAnnel:ENAble? ALL|<channel>` returns `1` if the bias for a given channel is enabled or `0` if it is disabled. If `ALL` (default) then it returns the status for all channels anded together
+- `CHAnnel:BIAS? <channel>` returns the bias voltage for a given channel
+- `CHAnnel:BIAS <channel>` sets the bias voltage for a given channel. If this is outside the safe range (hard-coded into the firmware) then an error is returned and the bias setting is not changed. Note that there is additional protection when changing the bias voltage since the firmware interlock continuously monitors the bias current.
+
+Please make sure to document things like the safe range for the bias voltage etc.
+
 ## Firmware Update
 ### Linux 
 
