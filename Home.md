@@ -39,6 +39,9 @@ The interlock status is displayed on the front panel LEDs as follows:
 - OK - the channel is enabled and operating normally
 - OVERLOAD - one of the power interlocks has tripped and the input RF has been disconnected
 - ERROR - an error condition has been detected and that the input RF has been disconnected and the channel shut down
+- NB disabling a channel (via the remote interface or by pressing the `standby` button) does not clear the interlock status, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the interlock LEDs switch on again. 
+
+When Booster is first powered on, all channels are enabled and all interlocks cleared.
 
 ### Overloads
 
@@ -60,21 +63,25 @@ Booster provides a SCPI-like remote programming interface over Ethernet.
 - `*IDN?` returns a device ID string containing hardware and firmware revision information
 - `INTerlock:POWer <channel> <power>` output forwards power interlock threshold in dBm e.g. 'INT:POW 0 33` sets the output forwards power interlock threshold for channel 0 to 33dBm. The threshold must lie between 0dBm and 38dBm otherwise an error is returned and the threshold is not adjusted. All updates to the interlock threshold are saved to non-volatile memory and retained across reboots of the device.
 - `INTerlock:POWer? <channel>` returns the output forward power interlock threshold for a channel
-- `INTerlock:STAtus? ALL|<channel>` returns the interlock status for either a single channel or for all channels (and-ed together). Response is `ERROR` if the interlock has tripped, otherwise `OK`.
-- 
-- `INTerlock:CLEar ALL|<channel>` resets the interlock for either a given channel or for all channels
-- `MEAsure:TEMperature? <channel>` returns the temperature of a given channel in C
-- `MEAsure:CURrent? <channel>` returns the bias current for a given channel in amps
-- `MEAsure:VOLtage? <channel>` returns the bias voltage for a given channel in volts
-- `MEAsure:INPut? <channel>` returns the input power for a given channel
-- `MEAsure:OUTput? <channel>` returns the forward output power for a given channel
-- `MEAsure:REVerse? <channel>` returns the output reverse power for a given channel
-- `CHAnnel:ENAble ALL|<channel> <enabled>` enables/disables (`1` or `0`) the power FET bias current/voltage for a given channel or for all channels
-- `CHAnnel:ENAble? ALL|<channel>` returns `1` if the bias for a given channel is enabled or `0` if it is disabled. If `ALL` (default) then it returns the status for all channels anded together
-- `CHAnnel:BIAS? <channel>` returns the bias voltage for a given channel
-- `CHAnnel:BIAS <channel>` sets the bias voltage for a given channel. If this is outside the safe range (hard-coded into the firmware) then an error is returned and the bias setting is not changed. Note that there is additional protection when changing the bias voltage since the firmware interlock continuously monitors the bias current.
+- `INTerlock:STATus? ALL|<channel>` returns the interlock status for either a single channel or for all channels (and-ed together). Response is `ERROR` if any interlock has tripped, otherwise `OK`.
+- `INTerlock:OVERload? ALL|<channel>` returns the overload interlock status for either a single channel or for all channels (and-ed together). Response is `ERROR` if there has been an overload, otherwise `OK`.
+- `INTerlock:ERRor? ALL|<channel>` returns the device error interlock status for either a single channel or for all channels (and-ed together). Response is `ERROR` if there has been an error, otherwise `OK`.
+- `INTerlock:CLEar ALL|<channel>` resets the interlock for either a given channel or for all channels. Any channels that are enabled resume normal operation once the interlock has been cleared
+- `MEASure:TEMperature? <channel>` returns the temperature of a given channel in centigrade
+- `MEASure:CURrent? <channel>` returns the bias current for a given channel in amps
+- `MEASure:INPut? <channel>` returns the input power for a given channel
+- `MEASure:OUTput? <channel>` returns the output (forward) power for a given channel
+- `MEASure:REVerse? <channel>` returns the output reverse power for a given channel
+- `CHANnel:ENAble ALL|<channel> <enabled>` enables/disables (`1` or `0`) either a single channel or all channels. e.g. `CHAN:ENA 0 1` enables channel 1, `CHAN:ENA ALL 0` disables all channels. Disabling a channel consists of first disconnecting the input RF power, before turning off the bias voltage and current for the power FET. Note that disabling a channel does not clear the interlock status for that channel; interlocks remain in force once the channel is re-enabled.
+- `CHAnnel:ENAble? ALL|<channel>` returns the status (`1` or `0`) for of either a given channel or all channels (and-ed together)
+- `CHAnnel:BIAS <channel> <voltage>` sets the bias voltage for a given channel in volts. The bias voltage must lie between **?** and **?** or an error is returned and the bias is not altered. Changes to the bias are saved to non-volatile memory
+- `CHAnnel:BIAS? <channel>` returns the set (not measured) bias voltage for a given channel
 
-Please make sure to document things like the safe range for the bias voltage etc.
+## Front panel switches
+
+Booster's front panel houses two push switches:
+- `INTERLOCK CLEAR`: equivalent to the `INTERLOCK:CLEAR ALL` instruction
+- `STANDBY`: toggles between enabling and disabling all channels, equivalent to the `CHANNEL:ENABLE ALL 1` and `CHANNEL:ENABLE ALL 0` instructions.
 
 ## Firmware Update
 ### Linux 
