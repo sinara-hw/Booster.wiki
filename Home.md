@@ -84,14 +84,15 @@ Booster's front panel houses two push switches:
 - `INTERLOCK CLEAR`: equivalent to the `INTERLOCK:CLEAR ALL` instruction
 - `STANDBY`: toggles between enabling and disabling all channels, equivalent to the `CHANNEL:ENABLE ALL 1` and `CHANNEL:ENABLE ALL 0` instructions.
 
-## Firmware Update
+## Updating the Device's Firmware
 ### Linux 
 
-Required libraries: **dfu-util**
-* Download update.dfu file from github
-* Place jumper into DFU pins on PCB and connect USB cable
-* Run **dfu-util -l** and mark down alt number for Internal Flash option
+- install [dfu-util](http://dfu-util.sourceforge.net)
+- download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
+- power the device and (e.g. using a paperclip) press the small recessed button on Booster's front panel near the USB socket
+- find the "alt" number of the device's internal flash by running `dfu-util -l`. An example output is shown below, with the internal flash at alt 0.
 
+```
 > dfu-util 0.9
 > 
 > Copyright 2005-2009 Weston Schmidt, Harald Welte and OpenMoko Inc.
@@ -103,10 +104,11 @@ Required libraries: **dfu-util**
 Feature/0xFFFF0000/01*004 e", serial="377533563436"  
 > Found DFU: [0483:df11] ver=2200, devnum=29, cfg=1, intf=0, path="3-5", alt=2, name="@OTP Memory /0x1FFF7800/01*512 e,01*016 e", serial="377533563436"  
 > Found DFU: [0483:df11] ver=2200, devnum=29, cfg=1, intf=0, path="3-5", alt=1, name="@Option Bytes  /0x1FFFC000/01*016 e", serial="377533563436"  
-> Found DFU: [0483:df11] ver=2200, devnum=29, cfg=1, intf=0, path="3-5", **alt=0**, name="@Internal Flash /0x08000000/04*016Kg,01*064Kg,07*128Kg", serial="377533563436"
+> Found DFU: [0483:df11] ver=2200, devnum=29, cfg=1, intf=0, path="3-5", alt=0, name="@Internal Flash /0x08000000/04*016Kg,01*064Kg,07*128Kg", serial="377533563436"
+```
 
-* Run command **dfu-util -D update.dfu -a 0**, with selected memory region alt number
-* Wait for operation to complete, then remove jumper and reboot device
+- update the firmware by running `dfu-util -D update.dfu -a <alt>`, `<alt> replaced by the number above (e.g. `dfu-util -D update.dfu -a 0`)
+- once the operation has completed, power cycle the device
 
 ### Windows
 * Download application [DfuSe Demo](http://www.st.com/en/development-tools/stsw-stm32080.html)
