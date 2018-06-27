@@ -84,11 +84,18 @@ Booster's front panel houses two push switches:
 - `INTERLOCK CLEAR`: equivalent to the `INTERLOCK:CLEAR ALL` instruction
 - `STANDBY`: toggles between enabling and disabling all channels, equivalent to the `CHANNEL:ENABLE ALL 1` and `CHANNEL:ENABLE ALL 0` instructions.
 
-## Updating the Device's Firmware
-### Linux 
+## USB Interface
+
+The USB interface accessible on the from panel is used for diagnostics and firmware updates.
+
+Serial port settings...
+Commands...(how to query MAC address??)
+
+### Firmware update - Linux 
 
 - install [dfu-util](http://dfu-util.sourceforge.net)
 - download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
+- connect the device to a PC via USB
 - power the device and (e.g. using a paperclip) while pressing the small recessed button on Booster's front panel near the USB socket
 - find the "alt" number of the device's internal flash by running `dfu-util -l`. An example output is shown below, with the internal flash at alt 0.
 
@@ -110,9 +117,10 @@ Feature/0xFFFF0000/01*004 e", serial="377533563436"
 - update the firmware by running `dfu-util -D update.dfu -a <alt>`, `<alt> replaced by the number above (e.g. `dfu-util -D update.dfu -a 0`)
 - once the operation has completed, power cycle the device
 
-### Windows
+### Firmware Update - Windows
 - download [DfuSe Demo](http://www.st.com/en/development-tools/stsw-stm32080.html)
 - download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
+- connect the device to a PC via USB
 - power the device and (e.g. using a paperclip) while pressing the small recessed button on Booster's front panel near the USB socket
 - launch DfuSeDemo
 - Select **Internal Flash** from the **Select target(s)** menu
