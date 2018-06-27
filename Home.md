@@ -89,7 +89,7 @@ Booster's front panel houses two push switches:
 
 - install [dfu-util](http://dfu-util.sourceforge.net)
 - download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
-- power the device and (e.g. using a paperclip) press the small recessed button on Booster's front panel near the USB socket
+- power the device and (e.g. using a paperclip) while pressing the small recessed button on Booster's front panel near the USB socket
 - find the "alt" number of the device's internal flash by running `dfu-util -l`. An example output is shown below, with the internal flash at alt 0.
 
 ```
@@ -111,11 +111,11 @@ Feature/0xFFFF0000/01*004 e", serial="377533563436"
 - once the operation has completed, power cycle the device
 
 ### Windows
-* Download application [DfuSe Demo](http://www.st.com/en/development-tools/stsw-stm32080.html)
-* Download firmware update file from github
-* Place jumper into DFU pins on PCB and connect USB cable
-* Run DfuSeDemo
-* Select **Internal Flash** from **Select target(s)** menu.
-* In **Upgrade or Verify Action** click **Choose** and select firmware update file
-* Click **Yes** in dialog box
-* Wait for operation to complete, then remove jumper and reboot device
+- download [DfuSe Demo](http://www.st.com/en/development-tools/stsw-stm32080.html)
+- download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
+- power the device and (e.g. using a paperclip) while pressing the small recessed button on Booster's front panel near the USB socket
+- launch DfuSeDemo
+- Select **Internal Flash** from the **Select target(s)** menu
+- in **Upgrade or Verify Action** click **Choose** and select firmware update file
+- click **Yes** in dialog box
+- wait for operation to complete, then power cycle the device
