@@ -86,9 +86,8 @@ Booster's front panel houses two push switches:
 
 ## USB Interface
 
-The USB interface accessible on the from panel is used for diagnostics and firmware updates.
+Booster provides a USB-serial interface accessible on the from panel for diagnostics and firmware updates. The serial port operates at 115200k Baud (8n1).
 
-Serial port settings...
 Commands...(how to query MAC address??)
 
 ### Firmware update - Linux 
