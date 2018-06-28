@@ -55,7 +55,7 @@ Booster provides a SCPI-like remote programming interface over Ethernet.
 
 - All commands must be terminated with a new line (`\n`) character
 - Booster responds to all commands. Commands containing a `?` query Booster for information, other commands are acknowledged with the response `OK`. An error string is returned in case of a programming error, such as a malformed command
-- Capital letters denote a part of the command that must be specified, lower case letters are optional. Commands are case insensitive. For example `INTERLOCK:POWER 0 -5', 'int:pow 0 -5' and 'INT:POW 0 -5' are all equivalent
+- Capital letters denote a part of the command that must be specified, lower case letters are optional. Commands are case insensitive. For example `INTERLOCK:POWER 0 -5`, `int:pow 0 -5` and `INT:POW 0 -5` are all equivalent
 - Triangular brackets denote a named parameter, which should be substituted for a value when forming the command
 - `|` denotes a choice between two different parameters
  
