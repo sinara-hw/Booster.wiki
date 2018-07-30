@@ -88,7 +88,12 @@ Booster's front panel houses two push switches:
 
 Booster provides a USB-serial interface accessible on the from panel for diagnostics and firmware updates. The serial port operates at 115200k Baud (8n1).
 
-Commands...(how to query MAC address??)
+Commands:
+- `start`/`stop` - resume/suspend display of status messages along with interlock thread (use with caution)
+- `ifconfig` - display network information (ip address, mac address)
+- `ifconfig dhcp` - enables DHCP
+- `ifconfig [ip addr] [gw addr] [netmask]` - configure static ip address
+- `reboot` - reboots the device
 
 ### Firmware update - Linux 
 
