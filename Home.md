@@ -69,6 +69,7 @@ Booster provides a SCPI-like remote programming interface over Ethernet.
 - `INTerlock:ERRor? ALL|<channel>` returns the device error interlock status for either a single channel or for all channels (and-ed together). Response is `ERROR` if there has been an error, otherwise `OK`.
 - `INTerlock:CLEar ALL|<channel>` resets the interlock for either a given channel or for all channels. Any channels that are enabled resume normal operation once the interlock has been cleared
 - `MEASure:TEMperature? <channel>` returns the temperature of a given channel in centigrade
+- `MEASure:FAN?`returns the fan speed in percent
 - `MEASure:CURrent? <channel>` returns the bias current for a given channel in amps
 - `MEASure:INPut? <channel>` returns the input power for a given channel
 - `MEASure:OUTput? <channel>` returns the output (forward) power for a given channel
