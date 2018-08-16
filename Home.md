@@ -119,7 +119,7 @@ Feature/0xFFFF0000/01*004 e", serial="377533563436"
 > Found DFU: [0483:df11] ver=2200, devnum=29, cfg=1, intf=0, path="3-5", alt=0, name="@Internal Flash /0x08000000/04*016Kg,01*064Kg,07*128Kg", serial="377533563436"
 ```
 
-- update the firmware by running `dfu-util -D update.dfu -a <alt>`, `<alt> replaced by the number above (e.g. `dfu-util -D update.dfu -a 0`)
+- update the firmware by running `dfu-util -D update.dfu -a <alt>`, `<alt>` replaced by the number above (e.g. `dfu-util -D update.dfu -a 0`)
 - once the operation has completed, power cycle the device
 
 ### Firmware Update - Windows
