@@ -37,8 +37,8 @@ In case of either an overload or error condition, the input RF is disconnected f
 The interlock status is displayed on the front panel LEDs as follows:
 - All LEDs off - the channel has been disabled either via software or by pressing the `standby` button
 - OK - the channel is enabled and operating normally
-- OVERLOAD - one of the power interlocks has tripped and the input RF has been disconnected
-- ERROR - an error condition has been detected and that the input RF has been disconnected and the channel shut down
+- OVERLOAD - one of the power interlocks has tripped
+- ERROR - an error condition has been detected
 - NB disabling a channel (via the remote interface or by pressing the `standby` button) does not clear the interlock status, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the interlock LEDs switch on again. 
 
 When Booster is first powered on, all channels are enabled and all interlocks cleared.
