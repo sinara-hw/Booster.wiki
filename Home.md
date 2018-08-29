@@ -30,7 +30,7 @@ Booster is an eight channel RF power amplifier, providing up to 5W of RF between
 
 Booster uses a series of interlocks to protect both itself and the loads it drives from fault conditions.
 
-There are two classes of interlock, both acting on a per-channel basis: *overloads*, caused by excessive input or output forwards/reflected power, and *device errors*, caused by excessive temperature or current draw. In addition to these per-channel interlocks, Booster has a thermal switch that cuts off power to the device if the chassis temperature exceeds 80C.
+There are two classes of interlock, both acting on a per-channel basis: *overloads*, caused by excessive input or output forwards/reflected power, and *device errors*, caused by excessive temperature/current consumption or other internal errors. In addition to these per-channel interlocks, Booster has a thermal switch that cuts off power to the device if the chassis temperature exceeds 80C.
 
 When an overload is detected the input RF is disconnected from the amplifier and redirected to an internal 50 ohm load. In case of an error, the input RF is disconnected and the amplifier power stage is shut down. Once an interlock has tripped, it must be manually cleared to resume normal operation, either by pressing the "interlock reset" button or via the remote programming interface. When error conditions are cleared, the power stage is first re-enabled before reconnecting the input RF.
 
