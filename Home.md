@@ -51,7 +51,7 @@ The input and output RF powers are interlocked using fast (ns) hardware interloc
 
 ### Overview
 
-Booster provides a SCPI-like remote programming interface over Ethernet.
+Booster provides a SCPI-like remote programming interface over Ethernet using a TCP server on port 5000. 
 
 - All commands must be terminated with a new line (`\n`) character
 - Booster responds to all commands. Commands containing a `?` query Booster for information, other commands are acknowledged with the response `OK`. An error string is returned in case of a programming error, such as a malformed command
