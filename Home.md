@@ -94,6 +94,12 @@ Commands:
 - `ifconfig` - display network information (ip address, mac address)
 - `ifconfig dhcp` - enables DHCP
 - `ifconfig [ip addr] [gw addr] [netmask]` - configure static ip address
+- Output power interlock calibration
+  - 2-point calibration of the power detector used to detect excessive output power
+  - Calibration is performed at 200MHz
+  - Apply RF so that the output power is 20dBm and enter the command `intcal <channel number> 1 20`
+  - Apply RF so that the output power is 36dBm and enter the command `intcal <channel number> 2 36`
+  - Each calibration step will produce an output like `Got 1-point cal val 40 pwr 20`
 - Bias current calibration
   - finds the power FET gate bias voltage required to give a specified bias current
   - the bias voltage is saved to/restored from EEPROM
