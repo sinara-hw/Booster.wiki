@@ -95,7 +95,7 @@ Commands:
 - `ifconfig dhcp` - enables DHCP
 - `ifconfig [ip addr] [gw addr] [netmask]` - configure static ip address
 - Bias current calibration
-  - sets the gate bias voltage for a channel to give a specified bias current
+  - finds the power FET gate bias voltage required to give a specified bias current
   - the bias voltage is saved to/restored from EEPROM
   - `calbias <ch number> <desired current>` e.g. `calbias 2 160` to set the bias current for channel 2 to 160mA
 - `reboot` - reboots the device
