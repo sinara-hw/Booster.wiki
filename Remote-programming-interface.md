@@ -1,0 +1,129 @@
+## Remote programming interface
+
+### Overview
+
+Booster provides a SCPI-like remote programming interface over Ethernet using a TCP server on port 5000. 
+
+- All commands must be terminated with a new line (`\n`) character
+- Booster responds to all commands. Commands containing a `?` query Booster for information, an error string is returned in case of a programming error, such as a malformed command
+- Capital letters denote a part of the command that must be specified, lower case letters are optional. Commands are case insensitive. For example `INTERLOCK:POWER 0,-5`, `int:pow 0,-5` and `INT:POW 0,-5` are all equivalent
+
+### CHANnel:ENABle
+Procedure used to enable selected channels or all of them. 
+#### Usage:  
+`chan:enab 3` - enables selected channel  
+`chan:enab all` - enables all channels
+#### Errors:
+If selected channel is not detected / empty, interface will return an error:  
+`[scpi] **ERROR: -200, "Execution error"`
+
+### CHANnel:DISABle
+Procedure used to disable selected channels or all of them.  
+#### Usage:  
+`chan:disab 3` - disables selected channel  
+`chan:disab all` - disables all channels  
+#### Errors:  
+If selected channel is not detected / empty, interface will return an error:  
+`[scpi] **ERROR: -200, "Execution error"`
+
+### CHANnel:ENABle?
+
+Procedure used to return enable status of selected channel. If single channel is selected, return value will be 0-1 and with all channels selected result will be and-ed together.  
+#### Usage:  
+`chan:enab? 3` - return state of selected channel  
+`chan:enab? all` - return state of all channels  
+
+### CHANnel:DETect?
+
+Procedure used to return detected status of selected channel. If single channel is selected, return value will be 0-1 and with all channels selected result will be and-ed together.  
+#### Usage:  
+`chan:det? 3` - return state of selected channel  
+`chan:det? all` - return state of all channels  
+
+### MEASure:CURRent?
+
+Returns the bias current for a given channel in amps.  
+#### Usage:  
+`meas:curr? 3` - return current for channel 3  
+`meas:curr? all` - return an array with enabled channels currents  
+
+### MEASure:TEMPerature?
+
+Returns the temperature measurement for a given channel.  
+#### Usage:  
+`meas:temp? 3` - return temperature for channel 3  
+`meas:temp? all` - return an array with detected channels temperature  
+
+### MEASure:OUTput?
+
+Returns the output (forward) power for a given channel  
+#### Usage:  
+`meas:out? 3` - return output power for channel 3  
+`meas:out? all` - return an array with enabled channels output power  
+
+### MEASure:REVerse?
+
+Returns the reverse power for a given channel  
+#### Usage:  
+`meas:rev? 3` - return reverse power for channel 3  
+`meas:rev? all` - return an array with enabled channels reverse power  
+
+### MEASure:FAN?
+
+Returns the fan speed in percent  
+#### Usage:  
+`meas:fan?` - return fan speed
+
+### INTerlock:POWer
+
+Procedure to set output forward power interlock threshold in dBm. The threshold must lie between 0dBm and 38dBm otherwise an error is returned and the threshold is not adjusted. All updates to the interlock threshold are saved to non-volatile memory and retained across reboots of the device.  
+
+#### Usage:  
+`int:pow 3,33.0` - sets forward power interlock to 33 dBm  
+#### Errors:  
+If value exceed range (0 - 38 dBm), error is returned  
+`[scpi] **ERROR: -200, "Execution error"`
+
+### INTerlock:POWer?
+
+Procedure to return output forward power interlock value in dBm.
+
+#### Usage:  
+`int:pow? 3` - return interlock value for channel 3
+#### Errors:  
+If selected channel is not detected / empty, interface will return an error:  
+`[scpi] **ERROR: -200, "Execution error"`
+
+### INTerlock:CLEar
+
+Resets the interlock for either a given channel or for all channels. Any channels that are enabled resume normal operation once the interlock has been cleared.  
+
+#### Usage:  
+`int:cle 3` - reset channel 3 interlock  
+`int:cle all` - reset interlocks for all enabled channels  
+#### Error:  
+If selected channel is not detected / empty, interface will return an error:  
+`[scpi] **ERROR: -200, "Execution error"`
+
+### INTerlock:STATus?
+	
+Returns the interlock status for either a single channel or for all channels (and-ed together). Response is 1 if any interlock has tripped, otherwise 0.  
+
+#### Usage:  
+`int:stat? 3` - return interlock status for channel 3  
+`int:stat? all` - return interlock status for all enabled channels  
+#### Error:  
+If selected channel is not detected / empty, interface will return an error:  
+`[scpi] **ERROR: -200, "Execution error"`
+
+### INTerlock:ERRor?
+	
+Returns the error status for either a single channel or for all channels (and-ed together). Response is 1 if any interlock has tripped, otherwise 0.  
+
+#### Usage:  
+`int:err? 3` - return error status for channel 3  
+`int:err? all` - return error status for all enabled channels  
+#### Error:  
+If selected channel is not detected / empty, interface will return an error:  
+`[scpi] **ERROR: -200, "Execution error"`
+
