@@ -116,6 +116,17 @@ Returns the interlock status for either a single channel or for all channels (an
 If selected channel is not detected / empty, interface will return an error:  
 `[scpi] **ERROR: -200, "Execution error"`
 
+### INTerlock:OVERload?
+	
+Returns the interlock status for either a single channel or for all channels (and-ed together). Response is 1 if output interlock has tripped, otherwise 0.  
+
+#### Usage:  
+`int:over? 3` - return interlock overload status for channel 3  
+`int:over? all` - return interlock overload status for all enabled channels  
+#### Error:  
+If selected channel is not detected / empty, interface will return an error:  
+`[scpi] **ERROR: -200, "Execution error"`
+
 ### INTerlock:ERRor?
 	
 Returns the error status for either a single channel or for all channels (and-ed together). Response is 1 if any interlock has tripped, otherwise 0.  
@@ -127,3 +138,20 @@ Returns the error status for either a single channel or for all channels (and-ed
 If selected channel is not detected / empty, interface will return an error:  
 `[scpi] **ERROR: -200, "Execution error"`
 
+### INTerlock:DIAGnostics?
+	
+Returns diagnostic information about selected channel. Return value contains selected values (index) = (value):
+* 0 = channel detected
+* 1 = channel enabled
+* 2 = output interlock
+* 3 = input interlock
+* 4 = ADC voltage ch 1 (fwd power)
+* 5 = ADC voltage ch 2 (rfl power)
+* 6 = 29V current reading
+* 7 = 6V current reading
+* 8 = 5VMP readout
+* 9 = channel temperature
+* 10 = Forward power readout (in dBm)
+* 11 = Reflected power readout (in dBm)
+#### Usage:  
+`int:diag? 3` - return diagnostic info for channel 3
