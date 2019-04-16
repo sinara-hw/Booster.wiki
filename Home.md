@@ -14,7 +14,6 @@ Booster is an eight channel RF power amplifier, providing up to 5W of RF between
 - **Input/output VSWR**: 1.5:1 max
 - **Power supply**: 100VAC-240VAC, 50Hz-60Hz
 - **Total power efficiency**: >35% at 1dB saturation from mains to RF
-- **Cost**: €6000
 
 ## Features
 
