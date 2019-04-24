@@ -46,39 +46,6 @@ When Booster is first powered on, all channels are enabled and all interlocks cl
 
 The input and output RF powers are interlocked using fast (ns) hardware interlocks. The output reverse power is interlocked in software on the microprocessor. The threshold for the output power interlock is user-adjustable via the remote programming interface to allow protection of sensitive loads, which cannot tolerate Booster's full output power. The input and reverse output power interlocks have fixed thresholds chosen to protect Booster from damage.
 
-## Remote programming interface
-
-### Overview
-
-Booster provides a SCPI-like remote programming interface over Ethernet using a TCP server on port 5000. 
-
-- All commands must be terminated with a new line (`\n`) character
-- Booster responds to all commands. Commands containing a `?` query Booster for information, other commands are acknowledged with the response `OK`. An error string is returned in case of a programming error, such as a malformed command
-- Capital letters denote a part of the command that must be specified, lower case letters are optional. Commands are case insensitive. For example `INTERLOCK:POWER 0 -5`, `int:pow 0 -5` and `INT:POW 0 -5` are all equivalent
-- Triangular brackets denote a named parameter, which should be substituted for a value when forming the command
-- `|` denotes a choice between two different parameters
- 
-### Commands
-- `*IDN?` returns a device ID string containing hardware and firmware revision information
-- `DEVice:RESET` reset all settings (including those stored in non-volatile memory) to factory defaults
-- `INTerlock:POWer <channel> <power>` output forwards power interlock threshold in dBm e.g. 'INT:POW 0 33` sets the output forwards power interlock threshold for channel 0 to 33dBm. The threshold must lie between 0dBm and 38dBm otherwise an error is returned and the threshold is not adjusted. All updates to the interlock threshold are saved to non-volatile memory and retained across reboots of the device.
-- `INTerlock:POWer? <channel>` returns the output forward power interlock threshold for a channel
-- `INTerlock:STATus? blank <all>|<channel>` returns the interlock status for either a single channel or for all channels (and-ed together). Response is 1 if any interlock has tripped, otherwise 0.
-- `INTerlock:OVERload? blank <all>|<channel>` returns the overload interlock status for either a single channel or for all channels (and-ed together). Response is 1 if there has been an overload, otherwise 0.
-- `INTerlock:ERRor? blank <all>|<channel>` returns the device error interlock status for either a single channel or for all channels (and-ed together). Response is 1 if there has been an error, otherwise 0.
-- `INTerlock:CLEar blank <all>|<channel>` resets the interlock for either a given channel or for all channels. Any channels that are enabled resume normal operation once the interlock has been cleared.
-- `MEASure:TEMperature? <channel>` returns the temperature of a given channel in centigrade
-- `MEASure:FAN?`returns the fan speed in percent
-- `MEASure:CURrent? <channel>` returns the bias current for a given channel in amps
-- `MEASure:INPut? <channel>` returns the input power for a given channel
-- `MEASure:OUTput? <channel>` returns the output (forward) power for a given channel
-- `MEASure:REVerse? <channel>` returns the output reverse power for a given channel
-- `CHANnel:ENAble blank <all>|<channel>` enables either a single channel or all channels. e.g. `CHAN:ENA 0` enables channel 1, `CHAN:ENA` enables all channels. 
-- `CHANnel:DISABle blank <all>|<channel>` disables either a single channel or all channels. e.g. `CHAN:DISAB 0` disables channel 1, `CHAN:DISAB` disables all channels. Disabling a channel consists of first disconnecting the input RF power, before turning off the bias voltage and current for the power FET. Note that disabling a channel does not clear the interlock status for that channel; interlocks remain in force once the channel is re-enabled.
-- `CHAnnel:ENAble? ALL|<channel>` returns the status (`1` or `0`) for of either a given channel or all channels (and-ed together)
-<!--- [#] - `CHAnnel:BIAS <channel> <voltage>` sets the bias voltage for a given channel in volts. The bias voltage must lie between **?** and **?** or an error is returned and the bias is not altered. Changes to the bias are saved to non-volatile memory
-[#] - `CHAnnel:BIAS? <channel>` returns the set (not measured) bias voltage for a given channel -->
-
 ## Front panel switches
 
 Booster's front panel houses two push switches:
