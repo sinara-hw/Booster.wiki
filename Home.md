@@ -50,7 +50,7 @@ The input and output RF powers are interlocked using fast (ns) hardware interloc
 
 Booster's front panel houses two push switches:
 - `INTERLOCK CLEAR`: equivalent to the `INTERLOCK:CLEAR ALL` instruction
-- `STANDBY`: toggles between enabling and disabling all channels, equivalent to the `CHANNEL:ENABLE ALL 1` and `CHANNEL:ENABLE ALL 0` instructions.
+- `STANDBY`: toggles between enabling and disabling all channels, equivalent to the `CHANNEL:ENABLE ALL` and `CHANNEL:DISABLE ALL` instructions.
 
 ## USB Interface
 
