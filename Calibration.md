@@ -5,7 +5,7 @@ First thing after powering-up the (brand new) RF Channel module is setting prope
 `biascal <channel number> <desired current>`  
 where current (for most use cases) is 50 mA
 
-After completing steps listed above you should see something like this:  
+After these steps, you should see following result:  
 `TODO ADD CLI OUTPUT`
 
 ## Output interlock calibration
@@ -17,7 +17,7 @@ In order to allow software to properly calculate comparator reference for desire
 5. Execute VCP command `intcal <channel number> 2 35.0`
 6. Wait for command to complete
 
-After completing steps listed above you should see something like this:    
+After these steps, you should see following result:     
 `TODO ADD CLI OUTPUT`
 
 ## Output & Reverse power monitoring calibration
