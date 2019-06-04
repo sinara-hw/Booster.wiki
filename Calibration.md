@@ -1,6 +1,10 @@
+If Booster is purchased from Technosystem it was pre-calibrated at the factory. The following steps are not required. 
+
+Calibration takes place using the terminal exposed via the USB interface. 
+
 ## Module current
 
-First thing after powering-up the (brand new) RF Channel module is setting proper bias current for amplifier power stage. In order to execute calibration, type in VCP Console:
+Each RF Channel has a power stage amplifier that requires a proper current bias. This must be calibrated.  
 
 `biascal <channel number> <desired current>`  
 where current (for most use cases) is 50 mA
