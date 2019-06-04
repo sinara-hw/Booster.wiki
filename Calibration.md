@@ -1,6 +1,8 @@
 If Booster is purchased from Technosystem it was pre-calibrated at the factory. The following steps are not required. 
 
-Calibration takes place using the terminal exposed via the USB interface. 
+- Calibration takes place using the terminal exposed via the USB interface. 
+- To calibrate use a 50 Ohm terminator that can safely dissipate 10 W. 
+- <channel number> is 0...7
 
 ## Module current
 
