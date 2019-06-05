@@ -34,8 +34,12 @@ Supply 200 MHz RF to amplifier input at power level that results in amplifier ou
 3. Set O_out to 33 dBm.
 5. Run `intcal <channel number> 2 33.0`.
 
-After these steps, you should see following result:     
-`TODO ADD CLI OUTPUT`
+### result: success   
+  
+`[ointcal] done, interlock value = 994
+[intcal] Calibration step = 1 completed = 994
+[intcal] done, got 2-point cal val 994 pwr 36
+[intcal] done, got power factors a=8.91 b=-25.49`
 
 ## Output & Reverse Power Monitoring Calibration
 Supply 200 MHz RF to amplifier input at power level that results in amplifier output (P_out) of XX dBm. Connect amplifier output SMA to 50 Ohm load or leave open as instructed.  
