@@ -31,8 +31,8 @@ Supply 200 MHz RF to amplifier input at power level that results in amplifier ou
 
 1. Set P_out = 23 dBm.
 2. Run `intcal <channel number> 1 23.0`.
-3. Set O_out to 35 dBm.
-5. Run `intcal <channel number> 2 35.0`.
+3. Set O_out to 33 dBm.
+5. Run `intcal <channel number> 2 33.0`.
 
 After these steps, you should see following result:     
 `TODO ADD CLI OUTPUT`
@@ -44,10 +44,10 @@ Supply 200 MHz RF to amplifier input at power level that results in amplifier ou
 2. Run `calpwr <channel number> 1 0.0`
 3. P_out = 0 dBm into open load.
 4. Run `calpwr <channel number> 3 0.0`
-5. P_out = 35 dBm into 50 Ohm load. 
-6. Run `calpwr <channel number> 2 35.0`
-7. P_out = 35 dBm into open load. 
-8. Run `calpwr <channel number> 4 35.0`
+5. P_out = 33 dBm into 50 Ohm load. 
+6. Run `calpwr <channel number> 2 33.0`
+7. P_out = 33 dBm into open load. 
+8. Run `calpwr <channel number> 4 33.0`
 
 > After these steps, you should see following result:  
 `TODO ADD CLI OUTPUT`
