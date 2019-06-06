@@ -1,3 +1,7 @@
+### How to enter bootloader mode
+* Press `DFU Bootloader` button, then power-up the device using rear switch
+* Enter `bootloader` command in VCP console
+
 ### Firmware update - Linux 
 
 - install [dfu-util](http://dfu-util.sourceforge.net)
