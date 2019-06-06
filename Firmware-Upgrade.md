@@ -5,6 +5,8 @@ Before updating the firmware, Booster must be placed in `bootloader` by:
 * Either press the `DFU Bootloader` button (e.g. with a paper-clip) while powering Booster on
 * Or enter the `bootloader` command in VCP console
 
+After updating the firmware, Booster can be taken out of `bootloader` mode by power-cycling it.
+
 ### Firmware update - Linux 
 
 - install [dfu-util](http://dfu-util.sourceforge.net)
