@@ -7,7 +7,7 @@
 - install [dfu-util](http://dfu-util.sourceforge.net)
 - download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
 - connect the device to a PC via USB
-- power the device and (e.g. using a paperclip) while pressing the small recessed button on Booster's front panel near the USB socket
+- Put Booster into *bootloader* mode by either: entering the `bootloader` command on the VCP interface; or, power cycle Booster while (e.g. using a paperclip) pressing the small recessed button on Booster's front panel
 - find the "alt" number of the device's internal flash by running `dfu-util -l`. An example output is shown below, with the internal flash at alt 0.
 
 ```
