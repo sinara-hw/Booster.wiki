@@ -25,6 +25,15 @@ Booster is an eight channel RF power amplifier, providing up to 5W of RF between
 
 ## Interlocks
 
+Signals involved in interlocks are as follows. 
+- input: RF power applied to input SMA
+- output: RF power sourced by output SMA
+- reflected: RF power applied to output SMA
+- current: power amplifier currents for 30V and 6V supplies
+- temperature
+
+Note that RF power detectors are sensitive >+10dBm. 
+
 ### Overview
 
 Booster uses a series of interlocks to protect both itself and the loads it drives from fault conditions.
