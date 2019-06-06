@@ -1,13 +1,16 @@
-### How to enter bootloader mode
+## Bootloader
 
-Before updating the firmware, Booster must be placed in `bootloader` mode by:
+There are two ways to enter the Booster bootloader. 
 
-* Either keep the `DFU Bootloader` button (e.g. with a paper-clip) pressed while powering Booster on
-* Or enter the `bootloader` command in VCP console
+- Cycle power on Booster while pressing `DFU Bootloader` button (e.g. with a paper-clip). 
+- Type `bootloader` at serial console. 
 
-After updating the firmware, Booster can be taken out of `bootloader` mode by power-cycling it.
+Power-cycling Booster exits bootloader. 
 
-### Firmware update - Linux 
+## Firmware Upgrade
+Booster must be placed in `bootloader` mode to update firmware.
+
+### Linux 
 
 - install [dfu-util](http://dfu-util.sourceforge.net)
 - download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
@@ -32,7 +35,7 @@ Feature/0xFFFF0000/01*004 e", serial="377533563436"
 - update the firmware by running `dfu-util -D update.dfu -a <alt>`, `<alt>` replaced by the number above (e.g. `dfu-util -D update.dfu -a 0`)
 - once the operation has completed, power cycle the device
 
-### Firmware Update - Windows
+### Windows
 - download [DfuSe Demo](http://www.st.com/en/development-tools/stsw-stm32080.html)
 - download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
 - connect the device to a PC via USB
