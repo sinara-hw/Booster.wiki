@@ -32,7 +32,7 @@ Feature/0xFFFF0000/01*004 e", serial="377533563436"
 - download [DfuSe Demo](http://www.st.com/en/development-tools/stsw-stm32080.html)
 - download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
 - connect the device to a PC via USB
-- power the device and (e.g. using a paperclip) while pressing the small recessed button on Booster's front panel near the USB socket
+- Put Booster into *bootloader* mode by either: entering the `bootloader` command on the VCP interface; or, power cycle Booster while (e.g. using a paperclip) pressing the small recessed button on Booster's front panel
 - launch DfuSeDemo
 - Select **Internal Flash** from the **Select target(s)** menu
 - in **Upgrade or Verify Action** click **Choose** and select firmware update file
