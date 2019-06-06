@@ -1,6 +1,6 @@
 ### How to enter bootloader mode
 
-Before updating the firmware, Booster must be placed in `bootloader` by:
+Before updating the firmware, Booster must be placed in `bootloader` mode by:
 
 * Either press the `DFU Bootloader` button (e.g. with a paper-clip) while powering Booster on
 * Or enter the `bootloader` command in VCP console
