@@ -1,13 +1,15 @@
 ### How to enter bootloader mode
-* Press `DFU Bootloader` button, then power-up the device using rear switch
-* Enter `bootloader` command in VCP console
+
+Before updating the firmware, Booster must be placed in `bootloader` by:
+
+* Either press the `DFU Bootloader` button (e.g. with a paper-clip) while powering Booster on
+* Or enter the `bootloader` command in VCP console
 
 ### Firmware update - Linux 
 
 - install [dfu-util](http://dfu-util.sourceforge.net)
 - download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
 - connect the device to a PC via USB
-- Put Booster into *bootloader* mode by either: entering the `bootloader` command on the VCP interface; or, power cycle Booster while (e.g. using a paperclip) pressing the small recessed button on Booster's front panel
 - find the "alt" number of the device's internal flash by running `dfu-util -l`. An example output is shown below, with the internal flash at alt 0.
 
 ```
@@ -32,7 +34,6 @@ Feature/0xFFFF0000/01*004 e", serial="377533563436"
 - download [DfuSe Demo](http://www.st.com/en/development-tools/stsw-stm32080.html)
 - download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
 - connect the device to a PC via USB
-- Put Booster into *bootloader* mode by either: entering the `bootloader` command on the VCP interface; or, power cycle Booster while (e.g. using a paperclip) pressing the small recessed button on Booster's front panel
 - launch DfuSeDemo
 - Select **Internal Flash** from the **Select target(s)** menu
 - in **Upgrade or Verify Action** click **Choose** and select firmware update file
