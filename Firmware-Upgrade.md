@@ -44,3 +44,10 @@ Feature/0xFFFF0000/01*004 e", serial="377533563436"
 - in **Upgrade or Verify Action** click **Choose** and select firmware update file
 - click **Yes** in dialog box
 - wait for operation to complete, then power cycle the device
+
+### Errors
+
+> $ dfu-util -l
+dfu-util: Cannot open DFU device 0483:df11.
+
+Try entering bootloader using alternate method. 
