@@ -18,7 +18,7 @@ Booster is an eight channel RF power amplifier, providing up to 5W of RF between
 ## Features
 
 - Text-based (SCPI-like) Ethernet interface for monitoring and configuration
-- Protection circuit shuts down individual channels in case of: input power overload; reverse power overload; channel failure. Protection tripped indicator LED for each channel on the front panel, also readable via Ethernet. Protection circuit may be reset either using push-button on front panel or via Ethernet. The input power overload threshold is user-adjustable on a per-channel basis using the Ethernet interface. This allows users to ensure that the maximum power rating of sensitive loads, such as AOMs cannot be exceeded accidentally. 
+- Protection circuit shuts down individual channels in case of: input power overload; output power overload; reverse power overload; channel failure. Protection tripped indicator LED for each channel on the front panel, also readable via Ethernet. Protection circuit may be reset either using push-button on front panel or via Ethernet. The output power overload threshold is user-adjustable on a per-channel basis using the Ethernet interface. This allows users to ensure that the maximum power rating of sensitive loads, such as AOMs cannot be exceeded accidentally. 
 - Per-channel remote monitoring of: forward and reverse power; temperature; current and voltage. 
 - Remote shut down of individual channels via Ethernet, for example to avoid power dissipation from unused channels.
 - Each channel is an independent unit for easy field replacement
