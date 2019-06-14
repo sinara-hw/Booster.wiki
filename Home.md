@@ -29,7 +29,7 @@ Signals involved in interlocks are as follows.
 - input: RF power applied to input SMA (fixed calibration at 3 dBm)
 - output: RF power sourced by output SMA (user adjustable up to 39 dBm)
 - reflected: RF power applied to output SMA (fixed value at 26 dBm of reflected power)
-- current: power amplifier currents for 30V and 6V supplies ( hardware foldback circuit)
+- current: power amplifier currents for 30V and 6V supplies (hardware foldback circuit)
 - temperature (thermal switch to disable at 80 degrees, software protection at 60 degrees)
 
 Note that RF power detectors are sensitive >+10dBm. 
@@ -38,7 +38,7 @@ Note that RF power detectors are sensitive >+10dBm.
 
 Booster uses a series of interlocks to protect both itself and the loads it drives from fault conditions.
 
-There are two classes of interlock, both acting on a per-channel basis: *overloads*, caused by excessive input or output forwards/reflected power; and *device errors*, caused by internal faults, such as excessive temperature or current consumption. In addition to these per-channel interlocks, Booster has a thermal switch that cuts off power to the device if the chassis temperature exceeds 80C.
+There are two classes of interlock, both acting on a per-channel basis: *overloads*, caused by excessive input or output forwards/reflected power; and *device errors*, caused by internal faults, such as excessive temperature. In addition to these per-channel interlocks, Booster has a thermal switch that cuts off power to the device if the chassis temperature exceeds 80C.
 
 In case of either an overload or error condition, the input RF is disconnected from the amplifier using an internal RF switch and the amplifier power stage is shut down. Once an interlock has tripped, it must be manually cleared to resume normal operation, either by pressing the "interlock reset" button or via the remote programming interface.
 
