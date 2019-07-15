@@ -57,10 +57,10 @@ Supply 200 MHz RF to amplifier input at power level that results in amplifier ou
 `TODO ADD CLI OUTPUT`
 
 ## Input interlock calibration
-Supply 200 MHz RF to amplifier input at power level that results in amplifier output (P_out) of XX dBm.  Connect amplifier output SMA to 50 Ohm load.  
+Supply 200 MHz RF to amplifier input at power level Gen_out. Connect amplifier output SMA to 50 Ohm load.  
 
 1. Set output interlock to safe level: `intv <channel number> 30`.
-2. P_out = 3 dBm into 50 Ohm load. 
+2. Gen_out = 3 dBm into 50 Ohm load. 
 3. Run `cal <channel number> 0`
 
 After these steps, you should see following result:  
