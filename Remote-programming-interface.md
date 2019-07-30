@@ -107,7 +107,7 @@ If selected channel is not detected / empty, interface will return an error:
 
 ### INTerlock:STATus?
 	
-Returns the interlock status for either a single channel or for all channels (and-ed together). Response is 1 if any interlock has tripped, otherwise 0.  
+Returns the interlock status for either a single channel or for all channels (or-ed together). Response is 1 if any interlock has tripped, otherwise 0.  
 
 #### Usage:  
 `int:stat? 3` - return interlock status for channel 3  
@@ -118,7 +118,7 @@ If selected channel is not detected / empty, interface will return an error:
 
 ### INTerlock:OVERload?
 	
-Returns the interlock status for either a single channel or for all channels (and-ed together). Response is 1 if output interlock has tripped, otherwise 0.  
+Returns the interlock status for either a single channel or for all channels (or-ed together). Response is 1 if output interlock has tripped, otherwise 0.  
 
 #### Usage:  
 `int:over? 3` - return interlock overload status for channel 3  
@@ -129,7 +129,7 @@ If selected channel is not detected / empty, interface will return an error:
 
 ### INTerlock:ERRor?
 	
-Returns the error status for either a single channel or for all channels (and-ed together). Response is 1 if any interlock has tripped, otherwise 0.  
+Returns the error status for either a single channel or for all channels (or-ed together). Response is 1 if any interlock has tripped, otherwise 0.  
 
 #### Usage:  
 `int:err? 3` - return error status for channel 3  
