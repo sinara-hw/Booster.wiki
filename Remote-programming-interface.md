@@ -35,7 +35,7 @@ Procedure used to return enable status of selected channel. If single channel is
 
 ### CHANnel:DETect?
 
-Procedure used to return detected status of selected channel. If single channel is selected, return value will be 0-1 and with all channels selected result will be and-ed together.  
+Diagnostic command, returning whether one/all channels are detected. If a single channel is selected, returns 1 if the channel was detected, otherwise returns 0. When all channels are selected, the results ored-ed together.  
 #### Usage:  
 `chan:det? 3` - return state of selected channel  
 `chan:det? all` - return state of all channels  
