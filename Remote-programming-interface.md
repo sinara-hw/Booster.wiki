@@ -28,7 +28,7 @@ If selected channel is not detected / empty, interface will return an error:
 
 ### CHANnel:ENABle?
 
-Procedure used to return enable status of selected channel. If single channel is selected, return value will be 0-1 and with all channels selected result will be and-ed together.  
+Procedure used to return enable status of selected channel. If single channel is selected, the return value will be 0/1. When all channels are selected, the results will be or-ed together. 
 #### Usage:  
 `chan:enab? 3` - return state of selected channel  
 `chan:enab? all` - return state of all channels  
