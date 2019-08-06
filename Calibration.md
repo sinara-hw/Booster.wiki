@@ -1,4 +1,4 @@
-**Booster should be pre-calibrated by the supplier, users should never need to recalibrate their device. Incorrect device calibration can damage Booster and any devices connected to it.**
+**Booster should be pre-calibrated by the supplier, users should never need to recalibrate. Incorrect calibration can damage Booster and any devices connected to it.**
 
 - Calibration takes place using the terminal exposed via the USB interface. 
 
