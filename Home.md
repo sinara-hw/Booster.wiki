@@ -5,6 +5,8 @@ Booster is an eight channel RF power amplifier, providing up to 5W of RF between
 
 ## Overview
 
+The specification below is somewhat pessimistic, detailed characterisation data can be found spread among various issues. To do: sort data and post here!
+
 - **Bandwidth**: 40MHz to 500MHz
 - **P1db**: 36dBm min
 - **Max CW output power**: 38dBm min
