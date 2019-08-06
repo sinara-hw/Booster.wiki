@@ -1,5 +1,6 @@
 [Home](Home)  
-[Remote Programming Interface](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface)
+[SCPI Interface](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface)
+[VCP Interface](https://github.com/sinara-hw/Booster/wiki/VCP-interface)
 [Firmware Upgrade](https://github.com/sinara-hw/Booster/wiki/Firmware-Upgrade)  
 [RF Module Calibration](https://github.com/sinara-hw/Booster/wiki/Calibration)  
 [Main Sinara Wiki](https://github.com/sinara-hw/meta/wiki)  
