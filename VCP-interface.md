@@ -4,7 +4,7 @@ The serial port operates at 115200k Baud (8n1).
 
 # Commands
 Type `help <command>` to print detailed help (if available)  
-`help`: Displays this menu  
+`help`: Displays help menu  
 `devid`: Print device unique id  
 `reboot`: Reboot device  
 `version`: Print software version information  
