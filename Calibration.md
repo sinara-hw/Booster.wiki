@@ -1,6 +1,6 @@
 **Booster should be pre-calibrated by the supplier, users should never need to recalibrate. Incorrect calibration can damage Booster and any devices connected to it.**
 
-- Calibration takes place using the terminal exposed via the USB interface. 
+- Calibration is performed using the [VCP interface](VCP-interface). 
 
 - To calibrate use a 50 Ohm terminator that can safely dissipate 10 W. 
 
