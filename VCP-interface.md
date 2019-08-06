@@ -1,5 +1,3 @@
-## VCP Interface
-
 Booster provides a virtual COM (USB-serial) interface primarily used for debugging purposes. Users will generally not need to use this interface.
 
 The serial port operates at 115200k Baud (8n1).
