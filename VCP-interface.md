@@ -2,7 +2,7 @@ Booster provides a virtual COM (USB-serial) interface primarily used for debuggi
 
 The serial port operates at 115200k Baud (8n1).
 
-Commands:  
+# Commands
 Type `help <command>` to print detailed help (if available)  
 `help`: Displays this menu  
 `devid`: Print device unique id  
