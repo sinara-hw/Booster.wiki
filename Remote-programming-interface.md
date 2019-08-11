@@ -8,6 +8,21 @@ Booster provides a SCPI-like remote programming interface over Ethernet using a 
 - Booster responds to all commands. Commands containing a `?` query Booster for information, an error string is returned in case of a programming error, such as a malformed command. Successful command without any return value should return just a new line character (`\n`).
 - Capital letters denote a part of the command that must be specified, lower case letters are optional. Commands are case insensitive. For example `INTERLOCK:POWER 0,-5`, `int:pow 0,-5` and `INT:POW 0,-5` are all equivalent
 
+### *IDN?
+Returns device identification string, which consist of:  
+```RFPA <version string>, built <fw build date>, hv rev <hardware revision>```
+
+version string:  
+main fw version - ```1.4.``` major software version  
+build number - fw build date in julian format (```date +'%y%j```)  
+commit hash - fw build hash from repo  
+
+build date:  
+fw build date in human readable format
+
+hardware revision:  
+HW revision number read from hardware (REV pins)
+
 ### CHANnel:ENABle
 Procedure used to enable selected channels or all of them. 
 #### Usage:  
