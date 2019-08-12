@@ -55,6 +55,24 @@ Diagnostic command, returning whether one/all channels are detected. If a single
 `chan:det? 3` - return state of selected channel  
 `chan:det? all` - return state of all channels  
 
+### CHANnel:DIAGnostics?
+	
+Returns diagnostic information about selected channel. Return value contains selected values (index) = (value):
+* 0 = channel detected
+* 1 = channel enabled
+* 2 = output interlock
+* 3 = input interlock
+* 4 = ADC voltage ch 1 (fwd power)
+* 5 = ADC voltage ch 2 (rfl power)
+* 6 = 29V current reading
+* 7 = 6V current reading
+* 8 = 5VMP readout
+* 9 = channel temperature
+* 10 = Forward power readout (in dBm)
+* 11 = Reflected power readout (in dBm)
+#### Usage:  
+`chan:diag? 3` - return diagnostic info for channel 3
+
 ### MEASure:CURRent?
 
 Returns the bias current for a given channel in amps.  
@@ -152,21 +170,3 @@ Returns the error status for either a single channel or for all channels (or-ed 
 #### Error:  
 If selected channel is not detected / empty, interface will return an error:  
 `[scpi] **ERROR: -200, "Execution error"`
-
-### INTerlock:DIAGnostics?
-	
-Returns diagnostic information about selected channel. Return value contains selected values (index) = (value):
-* 0 = channel detected
-* 1 = channel enabled
-* 2 = output interlock
-* 3 = input interlock
-* 4 = ADC voltage ch 1 (fwd power)
-* 5 = ADC voltage ch 2 (rfl power)
-* 6 = 29V current reading
-* 7 = 6V current reading
-* 8 = 5VMP readout
-* 9 = channel temperature
-* 10 = Forward power readout (in dBm)
-* 11 = Reflected power readout (in dBm)
-#### Usage:  
-`int:diag? 3` - return diagnostic info for channel 3
