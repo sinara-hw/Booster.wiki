@@ -1,7 +1,8 @@
 Booster is an eight channel RF power amplifier, providing up to 5W of RF between 40MHz and 500MHz. Mounted in a compact 2U high 19'' chassis, it is optimised for low cost and low power consumption, while providing good RF performance. It provides full interlocking and logging via a flexible ethernet-based remote interface.
- 
-![Design mock up](https://user-images.githubusercontent.com/4325054/38627572-95010588-3daf-11e8-8bf5-b8bc6880e9ab.jpg)
-![mechanical design](https://github.com/m-labs/sinara/blob/master/Drawings/8CHPA..JPG)
+
+Booster is currently available commercially form two suppliers: TechnoSystem and Creotech.
+
+![Booster v1.3 produced by Croetech](./images/creotech_v1.3.jpg)
 
 ## Overview
 
@@ -20,21 +21,21 @@ The specification below is somewhat pessimistic, detailed characterisation data 
 ## Features
 
 - Text-based (SCPI-like) Ethernet interface for monitoring and configuration
-- Protection circuit shuts down individual channels in case of: input power overload; output power overload; reverse power overload; channel failure. Protection tripped indicator LED for each channel on the front panel, also readable via Ethernet. Protection circuit may be reset either using push-button on front panel or via Ethernet. The output power overload threshold is user-adjustable on a per-channel basis using the Ethernet interface. This allows users to ensure that the maximum power rating of sensitive loads, such as AOMs cannot be exceeded accidentally. 
-- Per-channel remote monitoring of: forward and reverse power; temperature; current and voltage. 
+- Protection circuit shuts down individual channels in case of: input power overload; output power overload; reverse power overload; channel failure. Protection tripped indicator LED for each channel on the front panel, also readable via Ethernet. Protection circuit may be reset either using push-button on front panel or via Ethernet. The output power overload threshold is user-adjustable on a per-channel basis using the Ethernet interface. This allows users to ensure that the maximum power rating of sensitive loads, such as AOMs cannot be exceeded accidentally.
+- Per-channel remote monitoring of: forward and reverse power; temperature; current and voltage.
 - Remote shut down of individual channels via Ethernet, for example to avoid power dissipation from unused channels.
 - Each channel is an independent unit for easy field replacement
 
 ## Interlocks
 
-Signals involved in interlocks are as follows. 
+Signals involved in interlocks are as follows.
 - input: RF power applied to input SMA (fixed calibration at 3 dBm)
 - output: RF power sourced by output SMA (user adjustable up to 39 dBm)
 - reflected: RF power applied to output SMA (fixed value at 26 dBm of reflected power)
 - current: power amplifier currents for 30V and 6V supplies (hardware foldback circuit)
 - temperature (thermal switch to disable at 80 degrees, software protection at 60 degrees)
 
-Note that RF power detectors are sensitive >+10dBm. 
+Note that RF power detectors are sensitive >+10dBm.
 
 ### Overview
 
@@ -49,7 +50,7 @@ The interlock status is displayed on the front panel LEDs as follows:
 - OK - the channel is enabled and operating normally
 - OVERLOAD - one of the power interlocks has tripped
 - ERROR - an error condition has been detected
-- NB disabling a channel (via the remote interface or by pressing the `standby` button) does not clear the interlock status, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the interlock LEDs switch on again. 
+- NB disabling a channel (via the remote interface or by pressing the `standby` button) does not clear the interlock status, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the interlock LEDs switch on again.
 
 When Booster is first powered on, all channels are enabled and all interlocks cleared.
 
