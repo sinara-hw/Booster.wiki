@@ -1,6 +1,6 @@
 Booster is an eight channel RF power amplifier, providing up to 5W of RF between 40MHz and 500MHz. Mounted in a compact 2U high 19'' chassis, it is optimised for low cost and low power consumption, while providing good RF performance. It provides full interlocking and logging via a flexible ethernet-based remote interface.
 
-Booster is currently available commercially from two suppliers: TechnoSystem and Creotech.
+Booster is currently available commercially from two suppliers: TechnoSystem and [Creotech](mailto:sales@creotech.pl).
 
 ![Booster v1.3 produced by Croetech](./images/creotech_v1.3.jpg)
 
