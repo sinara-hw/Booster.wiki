@@ -6,7 +6,7 @@ Booster provides a SCPI-like remote programming interface over Ethernet using a 
 
 - All commands must be terminated with a new line (`\n`) character
 - SCPI responses are terminated with `\r\n` characters
-- Booster responds to all commands. Commands containing a `?` query Booster for information, an error string is returned in case of a programming error, such as a malformed command. Successful command without any return value should return just a new line character (`\n`).
+- Booster responds to all commands. Commands containing a `?` query Booster for information, an error string is returned in case of a programming error, such as a malformed command. Successful command without any return value should return 'OK' string.
 - Capital letters denote a part of the command that must be specified, lower case letters are optional. Commands are case insensitive. For example `INTERLOCK:POWER 0,-5`, `int:pow 0,-5` and `INT:POW 0,-5` are all equivalent
 
 ### *IDN?
