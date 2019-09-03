@@ -129,7 +129,7 @@ If selected channel is not detected / empty, interface will return an error:
 `[scpi] **ERROR: -200, "Execution error"`
 
 ### INTerlock:STATus?
-Returns the interlock status (either input or output interlock with logical OR) for either a single channel or for all channels (or-ed together). Response is 1 if any interlock has tripped, otherwise 0.  
+Returns the interlock status (either input, output, reverse interlock or error status with logical OR) for either a single channel or for all channels (or-ed together). Response is 1 if any interlock has tripped, otherwise 0.  
 
 #### Usage:  
 `int:stat? 3` - return interlock status for channel 3  
@@ -138,12 +138,22 @@ Returns the interlock status (either input or output interlock with logical OR) 
 If selected channel is not detected / empty, interface will return an error:  
 `[scpi] **ERROR: -200, "Execution error"`
 
-### INTerlock:OVERload?
+### INTerlock:FORward?
 Returns the output interlock status for either a single channel or for all channels (or-ed together). Response is 1 if output interlock has tripped, otherwise 0.  
 
 #### Usage:  
-`int:over? 3` - return output interlock status for channel 3  
-`int:over? all` - return output interlock status for all enabled channels  
+`int:for? 3` - return output interlock status for channel 3  
+`int:for? all` - return output interlock status for all enabled channels  
+#### Error:  
+If selected channel is not detected / empty, interface will return an error:  
+`[scpi] **ERROR: -200, "Execution error"`
+
+### INTerlock:REVerse?
+Returns the reverse power interlock status for either a single channel or for all channels (or-ed together). Response is 1 if output interlock has tripped, otherwise 0.  
+
+#### Usage:  
+`int:rev? 3` - return output interlock status for channel 3  
+`int:rev? all` - return output interlock status for all enabled channels  
 #### Error:  
 If selected channel is not detected / empty, interface will return an error:  
 `[scpi] **ERROR: -200, "Execution error"`
