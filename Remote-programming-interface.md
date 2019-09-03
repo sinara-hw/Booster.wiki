@@ -11,10 +11,11 @@ Booster provides a SCPI-like remote programming interface over Ethernet using a 
 
 ### *IDN?
 Returns device identification string, which consist of:  
-```RFPA <version string>, built <fw build date>, hv rev <hardware revision>```
+```RFPA <version string>, built <fw build date>,id <id>, hv rev <hardware revision>```
 
 **Version string:**  
-main fw version - ```1.4.``` major software version  
+main fw version - ```1.4.``` major software version
+id - device identification number 4 bytes from CPU UUID  
 build number - fw build date in julian format (```date +'%y%j'```)  
 commit hash - fw build hash from repo  
 
