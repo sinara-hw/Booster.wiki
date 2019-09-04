@@ -29,7 +29,6 @@ The specification below is somewhat pessimistic, detailed characterisation data 
 ## Interlocks
 
 Signals involved in interlocks are as follows.
-- input: RF power applied to input SMA (fixed calibration at 3 dBm)
 - output: RF power sourced by output SMA (user adjustable up to 39 dBm)
 - reflected: RF power applied to output SMA (fixed value at 26 dBm of reflected power)
 - current: power amplifier currents for 30V and 6V supplies (hardware foldback circuit)
@@ -41,7 +40,7 @@ Note that RF power detectors are sensitive >+10dBm.
 
 Booster uses a series of interlocks to protect both itself and the loads it drives from fault conditions.
 
-There are two classes of interlock, both acting on a per-channel basis: *overloads*, caused by excessive input or output forwards/reflected power; and *device errors*, caused by internal faults, such as excessive temperature. In addition to these per-channel interlocks, Booster has a thermal switch that cuts off power to the device if the chassis temperature exceeds 80C.
+There are two classes of interlock, both acting on a per-channel basis: *overloads*, caused by excessive output forwards/reflected power; and *device errors*, caused by internal faults, such as excessive temperature. In addition to these per-channel interlocks, Booster has a thermal switch that cuts off power to the device if the chassis temperature exceeds 80C.
 
 In case of either an overload or error condition, the input RF is disconnected from the amplifier using an internal RF switch and the amplifier power stage is shut down. Once an interlock has tripped, it must be manually cleared to resume normal operation, either by pressing the "interlock reset" button or via the remote programming interface.
 
@@ -54,9 +53,9 @@ The interlock status is displayed on the front panel LEDs as follows:
 
 When Booster is first powered on, all channels are enabled and all interlocks cleared.
 
-### Overloads
+### Overload
 
-The input and output RF powers are interlocked using fast (ns) hardware interlocks. The output reverse power is interlocked in software on the microprocessor. The threshold for the output power interlock is user-adjustable via the remote programming interface to allow protection of sensitive loads, which cannot tolerate Booster's full output power. The input and reverse output power interlocks have fixed thresholds chosen to protect Booster from damage.
+The output RF powers are interlocked using fast (ns) hardware interlocks. The output reverse power is interlocked in software on the microprocessor. The threshold for the output power interlock is user-adjustable via the remote programming interface to allow protection of sensitive loads, which cannot tolerate Booster's full output power.
 
 ## Front panel switches
 
