@@ -51,7 +51,7 @@ The interlock status is displayed on the front panel LEDs as follows:
 - ERROR - an error condition has been detected
 - NB disabling a channel (via the remote interface or by pressing the `standby` button) does not clear the interlock status, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the interlock LEDs switch on again.
 
-When Booster is first powered on, all channels are enabled and all interlocks cleared.
+When Booster is first powered on, all interlocks are cleared. (Channels can be also enabled at startup, based on VCP command `powercfg 1/0`. See the VCP section for more information.
 
 ### Overload
 
