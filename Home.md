@@ -30,7 +30,7 @@ The specification below is somewhat pessimistic, detailed characterisation data 
 
 Signals involved in interlocks are as follows.
 - output: RF power sourced by output SMA (user adjustable up to 39 dBm)
-- reflected: RF power applied to output SMA (fixed value at 26 dBm of reflected power)
+- reflected: RF power applied to output SMA (fixed value at 30 dBm of reflected power)
 - current: power amplifier currents for 30V and 6V supplies (hardware foldback circuit)
 - temperature (thermal switch to disable at 80 degrees, software protection at 60 degrees)
 
