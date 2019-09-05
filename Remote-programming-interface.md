@@ -90,6 +90,12 @@ Returns the measured output (forward) power for a given channel
 `meas:out? 3` - return output power for channel 3  
 `meas:out? all` - return an array with enabled channels output power  
 
+### MEASure:INput?  
+Returns the measured input power for a given channel  
+#### Usage:  
+`meas:in? 3` - return input power for channel 3  
+`meas:in? all` - return an array with enabled channels input power  
+
 ### MEASure:REVerse?  
 Returns the measured reverse power for a given channel  
 #### Usage:  
