@@ -13,7 +13,7 @@ Each RF Channel has a power FET that requires a 50mA bias current. The bias curr
 Connect the amplifier input to a 200MHz source, terminate its output.
 
 1. Adjust the input power until the output power is approximately 23 dBm
-2. Run `intcal <channel number> 1 <p_out>` where `<p_out>` it the actual output power (e.g. `intcal 0 1 23.2` for 23.2 dBm output power)
+2. Run `intcal <channel number> 1 <p_out>` where `<p_out>` it the actual output power (e.g. `intcal 0 1 23.2` for 23.2 dBm output power when calibrating channel 0)
 3. Adjust the input power until the output power reaches approximately 33dB
 5. Run `intcal <channel number> 2 <p_out>`
 
