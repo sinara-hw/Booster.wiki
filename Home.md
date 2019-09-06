@@ -31,6 +31,7 @@ The specification below is somewhat pessimistic, detailed characterisation data 
 
 Booster uses the following interlocks to protect itself and the loads it drives from damage:
 - output forward power
+  - this interlock is implemented "in hardware" and has a response time of a few microseconds to prevent damage. The other interlocks are implemented in software by the microprocessor and have a typical response time of a millisecond
   - user-adjustable threshold up to 39 dBm
   - this interlock is primarily intended to protect sensitive loads, such as AOMs, which could be damaged by excessive RF power
 - output reverse (reflected) power
@@ -43,7 +44,7 @@ Booster uses the following interlocks to protect itself and the loads it drives 
   - software protection disables channel when temperature reaches 60 C
   - thermal switch cuts power to entire chassis at 80 C
 
-When any interlock trips, the input RF is disconnected from the amplifier using an internal RF switch. In case of an error condition, such as excessive current consumption or temperature in the amplifier, the amplifier power stage is also shut down. Once an interlock has tripped, it must be manually cleared to resume normal operation, either by pressing the "interlock reset" button or via the remote programming interface. Note that disabling a channel (via the remote interface or by pressing the `standby` button) does not clear the interlock status, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the interlock LEDs switch on again.
+When any interlock trips, the input RF is disconnected from the amplifier using an internal RF switch. In case of an error condition, such as excessive current consumption or temperature in the amplifier, the amplifier power stage is also shut down. Once an interlock has tripped, it must be manually cleared to resume normal operation, either by pressing the "interlock reset" button or via the remote programming interface. Note that disabling a channel (via the remote interface or by pressing the `standby` button) does not clear the interlock status, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the interlock LEDs switch on again. Power cycling booster clears all interlocks.
 
 Yellow LEDs on the front panel indicate that an RF power interlock has tripped, red LEDs indicate an error condition, such as over current or over temperature. The interlock status can also be found using the remote interface.
 
@@ -53,18 +54,14 @@ The input, output forward and output reverse powers, along with diagnostics such
 
 If the RF power is too low to be measured accurately by Booster, the reported values are clipped to the lowest accurately measurable value.
 
-Note that, while the power measurements are a very useful feature of Booster, it is not a test and measurement grade network analyzer -- think of it as a replacement for getting out a directional coupler and power meter. In particular, high VSWRs may lead to dB-level errors in the forward power measurements.
-
-### Overview
-
-When Booster is first powered on, all interlocks are cleared. (Channels can be also enabled at startup, based on VCP command `powercfg 1/0`. See the VCP section for more information.
-
-### Overload
-
-The output RF powers are interlocked using fast (ns) hardware interlocks. The output reverse power is interlocked in software on the microprocessor. The threshold for the output power interlock is user-adjustable via the remote programming interface to allow protection of sensitive loads, which cannot tolerate Booster's full output power.
+Note that, while the power measurements are a very useful feature of Booster, it is not a test and measurement grade network analyzer -- think of them as a replacement for getting out a directional coupler and power meter. In particular, high VSWRs may lead to dB-level errors in the forward power measurements.
 
 ## Front panel switches
 
 Booster's front panel houses two push switches:
-- `INTERLOCK CLEAR`: equivalent to the `INTERLOCK:CLEAR ALL` instruction
+- `INTERLOCK CLEAR`: resets all interlocks, equivalent to the `INTERLOCK:CLEAR ALL` instruction
 - `STANDBY`: toggles between enabling and disabling all channels, equivalent to the `CHANNEL:ENABLE ALL` and `CHANNEL:DISABLE ALL` instructions.
+
+## Installation
+
+By default, when Booster is turned on all channels are disabled. This behaviour can be changed using the [VCP](https://github.com/sinara-hw/Booster/wiki/VCP-interface) interface.
