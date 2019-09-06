@@ -8,22 +8,23 @@
 
 Each RF Channel has a power FET that requires a 50mA bias current. The bias current is controlled by a DAC that biasses FET gate voltage. To calibrate the DAC voltage required to achieve 50mA bias current run the `biascal <channel number> 50`  (50 mA) command. The calibration can done with the inputs and outputs terminated or open.
 
-## Output Interlock Calibration
-An internal reference is compared with output power for this interlock. The internal reference is calibrated as follows. 
+## Output Power Interlock Calibration
 
-Supply 200 MHz RF to amplifier input at power level that results in amplifier output (P_out) of XX dBm.  Connect amplifier output SMA to 50 Ohm load.  
+Connect the amplifier input to a 200MHz source, terminate its output.
 
-1. Set P_out = 23 dBm.
-2. Run `intcal <channel number> 1 23.0`.
-3. Set O_out to 33 dBm.
-5. Run `intcal <channel number> 2 33.0`.
+1. Adjust the input power until the output power is approximately 23 dBm
+2. Run `intcal <channel number> 1 <p_out>` where `<p_out>` it the actual output power (e.g. `intcal 0 1 23.2` for 23.2 dBm output power)
+3. Adjust the input power until the output power reaches approximately 33dB
+5. Run `intcal <channel number> 2 <p_out>`
 
-### result: success   
-  
-`[ointcal] done, interlock value = 994
+A successful calibration will give the following output on the VCP:
+
+```
+[ointcal] done, interlock value = 994
 [intcal] Calibration step = 1 completed = 994
 [intcal] done, got 2-point cal val 994 pwr 36
-[intcal] done, got power factors a=8.91 b=-25.49`
+[intcal] done, got power factors a=8.91 b=-25.49
+```
 
 ## Output & Reverse Power Monitoring Calibration
 Supply 200 MHz RF to amplifier input at power level that results in amplifier output (P_out) of XX dBm. Connect amplifier output SMA to 50 Ohm load or leave open as instructed.  
