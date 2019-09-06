@@ -1,16 +1,13 @@
 ## Bootloader
 
-There are two ways to enter the Booster bootloader. 
+Booster must be placed in bootloader` mode to update firmware. There are two ways to do this:
 
-- Cycle power on Booster while pressing `DFU Bootloader` button (e.g. with a paper-clip). 
-- Type `bootloader` at serial console. 
+- Power cycle Booster while pressing `DFU Bootloader` button (e.g. with a paper-clip). 
+- The `bootloader` [VCP](https://github.com/sinara-hw/Booster/wiki/VCP-interface) command
 
-Power-cycling Booster exits bootloader. 
+Power-cycling Booster exits the bootloader mode
 
-## Firmware Upgrade
-Booster must be placed in `bootloader` mode to update firmware.
-
-### Linux 
+## Linux 
 
 - install [dfu-util](http://dfu-util.sourceforge.net)
 - download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
