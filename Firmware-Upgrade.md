@@ -2,7 +2,7 @@ Firmware is updated by connecting Booster to a PC via the front-panel USB port.
 
 ## Bootloader
 
-Booster must be placed in bootloader` mode to update firmware. There are two ways to do this:
+Booster must be placed in bootloader mode to update firmware. There are two ways to do this:
 
 - Power cycle Booster while pressing `DFU Bootloader` button (e.g. with a paper-clip). 
 - The `bootloader` [VCP](https://github.com/sinara-hw/Booster/wiki/VCP-interface) command
