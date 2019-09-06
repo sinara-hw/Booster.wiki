@@ -45,7 +45,7 @@ Booster uses the following interlocks to protect itself and the loads it drives 
 
 When any interlock trips, the input RF is disconnected from the amplifier using an internal RF switch. In case of an error condition, such as excessive current consumption or temperature in the amplifier, the amplifier power stage is also shut down. Once an interlock has tripped, it must be manually cleared to resume normal operation, either by pressing the "interlock reset" button or via the remote programming interface. Note that disabling a channel (via the remote interface or by pressing the `standby` button) does not clear the interlock status, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the interlock LEDs switch on again.
 
-Yellow LEDs on the front panel indicate whether an RF power interlock has tripped, red LEDs indicate an error condition such as over current or over temperature. The interlock status can also be queried via the remote interface.
+Yellow LEDs on the front panel indicate that an RF power interlock has tripped, red LEDs indicate an error condition, such as over current or over temperature. The interlock status can also be found using the remote interface.
 
 ## Diagnostics
 
