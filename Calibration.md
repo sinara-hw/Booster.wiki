@@ -6,21 +6,7 @@
 
 ## Module Power Amplifier Current Calibration 
 
-Each RF Channel has a power stage amplifier that requires a proper current bias. This is calibrated as follows.   
-
-1. Leave output and input SMAs open.  
-2. Run `biascal <channel number> 50`.  (50 mA) 
-
-### result: success
-After these steps, you should see following result indicative of success:   
-`TODO ADD CLI OUTPUT`
-
-### result: error 
-After these steps, you may see the following result:
-
-`[biascal] error, current too high 52 > 50`
-
-This is related to module current exceeding 2% setpoint margin because DAC step is set a little bit high. It'll be fixed soon, but for now, you can just redo your calibration with slightly higher current eg. 52 mA and it should be fine
+Each RF Channel has a power FET that requires a 50mA bias current. The bias current is controlled by a DAC that biasses FET gate voltage. To calibrate the DAC voltage required to achieve 50mA bias current run the `biascal <channel number> 50`  (50 mA) command. The calibration can done with the inputs and outputs terminated or open.
 
 ## Output Interlock Calibration
 An internal reference is compared with output power for this interlock. The internal reference is calibrated as follows. 
