@@ -10,7 +10,7 @@ Power-cycling Booster exits the bootloader mode
 ## Linux 
 
 - install [dfu-util](http://dfu-util.sourceforge.net)
-- download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
+- download the latest firmware `dfu` file from [github](https://github.com/sinara-hw/booster-firmware/releases)
 - connect the device to a PC via USB
 - find the "alt" number of the device's internal flash by running `dfu-util -l`. An example output is shown below, with the internal flash at alt 0.
 
