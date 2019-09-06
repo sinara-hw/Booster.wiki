@@ -31,12 +31,10 @@ Feature/0xFFFF0000/01*004 e", serial="377533563436"
 ```
 
 - update the firmware by running `dfu-util -D update.dfu -a <alt>`, `<alt>` replaced by the number above (e.g. `dfu-util -D update.dfu -a 0`)
-- once the operation has completed, power cycle the device
 
 ### Windows
 - download [DfuSe Demo](http://www.st.com/en/development-tools/stsw-stm32080.html)
 - download the latest `update.dfu` from [github](https://github.com/sinara-hw/booster-firmware/releases)
-- connect the device to a PC via USB
 - launch DfuSeDemo
 - Select **Internal Flash** from the **Select target(s)** menu
 - in **Upgrade or Verify Action** click **Choose** and select firmware update file
