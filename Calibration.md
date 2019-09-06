@@ -2,7 +2,7 @@
 
 - Calibration is performed using the [VCP interface](VCP-interface). 
 
-- To calibrate use a 50 Ohm terminator that can safely dissipate 10 W. 
+- To calibrate use a 50 Ohm terminator that can safely dissipate 5 W. 
 
 - `<channel number>` is 0...7
 
