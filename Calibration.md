@@ -42,8 +42,7 @@ Connect the amplifier input to a 200MHz source, terminate its output or leave op
 
 ## Input power detector calibration
 
-Connect the amplifier input to a 200MHz source, terminate its output.
+Connect the amplifier input to a 200MHz source at +3dBm, terminate its output.
 
 1. Set output interlock to safe level using the `intv <channel number> 30` (remember to set it back to the required value after calibration)
-2. Adjust the input power to give an output power of 3dBm with the output terminated. 
-3. Run `cal <channel number> 0`
+2. Run `cal <channel number> 0`
