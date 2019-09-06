@@ -8,7 +8,7 @@
 
 Each RF Channel has a power FET that requires a 50mA bias current. The bias current is controlled by a DAC that biasses FET gate voltage. To calibrate the DAC voltage required to achieve 50mA bias current run the `biascal <channel number> 50`  (50 mA) command. The calibration can done with the inputs and outputs terminated or open.
 
-## Output Power Interlock Calibration
+## Output Forward Power Interlock and Diagnostics Calibration
 
 Connect the amplifier input to a 200MHz source, terminate its output.
 
@@ -26,27 +26,24 @@ A successful calibration will give the following output on the VCP:
 [intcal] done, got power factors a=8.91 b=-25.49
 ```
 
-## Output & Reverse Power Monitoring Calibration
-Supply 200 MHz RF to amplifier input at power level that results in amplifier output (P_out) of XX dBm. Connect amplifier output SMA to 50 Ohm load or leave open as instructed.  
+## Output Reverse Power Interlock and Diagnostics Calibration
 
-1. P_out = 0 dBm into 50 Ohm load. 
-2. Run `calpwr <channel number> 1 0.0`
-3. P_out = 0 dBm into open load.
-4. Run `calpwr <channel number> 3 0.0`
-5. P_out = 33 dBm into 50 Ohm load. 
-6. Run `calpwr <channel number> 2 33.0`
-7. P_out = 33 dBm into open load. 
-8. Run `calpwr <channel number> 4 33.0`
 
-> After these steps, you should see following result:  
-`TODO ADD CLI OUTPUT`
+Connect the amplifier input to a 200MHz source, terminate its output or leave open (unconnected) as instructed.
 
-## Input interlock calibration
-Supply 200 MHz RF to amplifier input at power level = Gen_out. Connect amplifier output SMA to 50 Ohm load.  
+1. With the output terminated, adjust the input power until the output power is approximately 0dBm
+2. Run `calpwr <channel number> 1 <p_out>`
+3. Keeping the input the same, remove the terminator to give an open-circuit load
+4. Run `calpwr <channel number> 3 <p_out>`
+5. With the output terminated, adjust the input power until the output power is approximately 33dBm
+6. Run `calpwr <channel number> 2 <p_out>`
+7. Keeping the input the same, remove the terminator to give an open-circuit load
+8. Run `calpwr <channel number> 4 <p_out>`
 
-1. Set output interlock to safe level: `intv <channel number> 30`.
-2. Set Gen_out = 3 dBm, with generator connected to channel input SMA. 
+## Input power detector calibration
+
+Connect the amplifier input to a 200MHz source, terminate its output.
+
+1. Set output interlock to safe level using the `intv <channel number> 30` (remember to set it back to the required value after calibration)
+2. Adjust the input power to give an output power of 3dBm with the output terminated. 
 3. Run `cal <channel number> 0`
-
-After these steps, you should see following result:  
-`TODO ADD CLI OUTPUT`
