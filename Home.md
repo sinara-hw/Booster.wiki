@@ -20,36 +20,38 @@ The specification below is somewhat pessimistic, detailed characterisation data 
 
 ## Features
 
-- Text-based (SCPI-like) Ethernet interface for monitoring and configuration
-- Protection circuit shuts down individual channels in case of: input power overload; output power overload; reverse power overload; channel failure. Protection tripped indicator LED for each channel on the front panel, also readable via Ethernet. Protection circuit may be reset either using push-button on front panel or via Ethernet. The output power overload threshold is user-adjustable on a per-channel basis using the Ethernet interface. This allows users to ensure that the maximum power rating of sensitive loads, such as AOMs cannot be exceeded accidentally.
-- Per-channel remote monitoring of: forward and reverse power; temperature; current and voltage.
-- Remote shut down of individual channels via Ethernet, for example to avoid power dissipation from unused channels.
-- Each channel is an independent unit for easy field replacement
+- Text-based SCPI Ethernet interface for monitoring and configuration
+- Protection circuit shuts down individual channels in case: output power exceeds use-configurable threshold; reverse power overload; over temperature; channel failure.
+- Per-channel remote monitoring of: input, output forward and output reverse powers; temperature; current and voltage.
+- Remote shut down of individual channels via Ethernet
+- Open source hardware and firmware
+- Modular design with individually field-replaceable channels, for example to change the frequency band
 
 ## Interlocks
 
-Signals involved in interlocks are as follows.
-- output: RF power sourced by output SMA (user adjustable up to 39 dBm)
-- reflected: RF power applied to output SMA (fixed value at 30 dBm of reflected power)
-- current: power amplifier currents for 30V and 6V supplies (hardware foldback circuit)
-- temperature (thermal switch to disable at 80 degrees, software protection at 60 degrees)
+Booster uses the following interlocks to protect itself and the loads it drives from damage:
+- output forward power
+  - user-adjustable threshold up to 39 dBm
+  - this interlock is primarily intended to protect sensitive loads, such as AOMs, which could be damaged by excessive RF power
+- output reverse (reflected) power
+  - fixed 30dBm threshold
+  - this interlock is primarily intended to protect Booster itself from damage
+- current consumption
+  - internal 30V and 6V supplies
+  - hardware fold-back protection on the 30V PA supply
+- temperature
+  - software protection disables channel when temperature reaches 60 C
+  - thermal switch cuts power to entire chassis at 80 C
 
-Note that RF power detectors are sensitive >+10dBm.
+When any interlock trips, the input RF is disconnected from the amplifier using an internal RF switch. In case of an error condition, such as excessive current consumption or temperature in the amplifier, the amplifier power stage is also shut down. Once an interlock has tripped, it must be manually cleared to resume normal operation, either by pressing the "interlock reset" button or via the remote programming interface. Note that disabling a channel (via the remote interface or by pressing the `standby` button) does not clear the interlock status, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the interlock LEDs switch on again.
+
+Yellow LEDs on the front panel indicate whether an RF power interlock has tripped, red LEDs indicate an error condition such as over current or over temperature. The interlock status can also be queried via the remote interface.
+
+## Diagnostics
+
+Note that RF power detectors are sensitive >+10dBm. 
 
 ### Overview
-
-Booster uses a series of interlocks to protect both itself and the loads it drives from fault conditions.
-
-There are two classes of interlock, both acting on a per-channel basis: *overloads*, caused by excessive output forwards/reflected power; and *device errors*, caused by internal faults, such as excessive temperature. In addition to these per-channel interlocks, Booster has a thermal switch that cuts off power to the device if the chassis temperature exceeds 80C.
-
-In case of either an overload or error condition, the input RF is disconnected from the amplifier using an internal RF switch and the amplifier power stage is shut down. Once an interlock has tripped, it must be manually cleared to resume normal operation, either by pressing the "interlock reset" button or via the remote programming interface.
-
-The interlock status is displayed on the front panel LEDs as follows:
-- All LEDs off - the channel has been disabled either via software or by pressing the `standby` button
-- OK - the channel is enabled and operating normally
-- OVERLOAD - one of the power interlocks has tripped
-- ERROR - an error condition has been detected
-- NB disabling a channel (via the remote interface or by pressing the `standby` button) does not clear the interlock status, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the interlock LEDs switch on again.
 
 When Booster is first powered on, all interlocks are cleared. (Channels can be also enabled at startup, based on VCP command `powercfg 1/0`. See the VCP section for more information.
 
