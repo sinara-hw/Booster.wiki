@@ -49,7 +49,11 @@ Yellow LEDs on the front panel indicate that an RF power interlock has tripped, 
 
 ## Diagnostics
 
-Note that RF power detectors are sensitive >+10dBm. 
+The input, output forward and output reverse powers, along with diagnostics such as channel temperature and fan speed, can all be queried using the [remote interface](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface).
+
+If the power is too low to be read accurately by the RF power detectors, then it is clipped to the lowest accurately measurable value.
+
+Note that, while the power measurements are a very useful feature of Booster, it is not a test and measurement grade network analyzer -- think of it as a replacement for getting out a directional coupler and power meter. In particular, high VSWRs may lead to dB-level errors in the forward power measurements.
 
 ### Overview
 
