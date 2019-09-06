@@ -1,3 +1,5 @@
+Firmware is updated by connecting Booster to a PC via the front-panel USB port.
+
 ## Bootloader
 
 Booster must be placed in bootloader` mode to update firmware. There are two ways to do this:
@@ -5,13 +7,12 @@ Booster must be placed in bootloader` mode to update firmware. There are two way
 - Power cycle Booster while pressing `DFU Bootloader` button (e.g. with a paper-clip). 
 - The `bootloader` [VCP](https://github.com/sinara-hw/Booster/wiki/VCP-interface) command
 
-Power-cycling Booster exits the bootloader mode
+After the firmware update is complete, Booster must be power-cycled to  bootloader mode.
 
 ## Linux 
 
 - install [dfu-util](http://dfu-util.sourceforge.net)
 - download the latest firmware `dfu` file from [github](https://github.com/sinara-hw/booster-firmware/releases)
-- connect the device to a PC via USB
 - find the "alt" number of the device's internal flash by running `dfu-util -l`. An example output is shown below, with the internal flash at alt 0.
 
 ```
