@@ -10,7 +10,7 @@ Booster provides a SCPI-like remote programming interface over Ethernet using a 
 
 # Errors
 
-Errors are as self-explanatory as possible, below are listed custom error messages that were added.
+Errors are as self-explanatory as possible, below are listed custom error messages that were added on top of the standard SCPI errors.
 
 * `[scpi] **ERROR: -97, "Wrong channel selected (0-7)"`  
 	* Integer value for channel number is out of bounds
