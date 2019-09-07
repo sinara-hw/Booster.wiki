@@ -26,6 +26,26 @@ Errors are as self-explanatory as possible, below are listed custom error messag
 
 # Command List
 
+[*IDN?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#idn)  
+[CHANnel:ENABle](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#channelenable)  
+[CHANnel:DISABle](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#channeldisable)  
+[CHANnel:ENABle?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#channelenable-1)  
+[CHANnel:DETect?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#channeldetect)  
+[CHANnel:DIAGnostics?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#channeldiagnostics)  
+[MEASure:CURRent?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measurecurrent)  
+[MEASure:TEMPerature?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measuretemperature)  
+[MEASure:FORward?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measureforward)   
+[MEASure:INput?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measureinput)  
+[MEASure:REVerse?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measurereverse)  
+[MEASure:FAN?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measurefan)  
+[INTerlock:POWer](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#interlockpower)  
+[INTerlock:POWer?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#interlockpower-1)  
+[INTerlock:CLEar](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#interlockclear)  
+[INTerlock:STATus?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#interlockstatus)  
+[INTerlock:FORward?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#interlockforward)  
+[INTerlock:REVerse?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#interlockreverse)  
+[INTerlock:ERRor?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#interlockerror)  
+
 # Commands
 
 ### `*IDN?`
