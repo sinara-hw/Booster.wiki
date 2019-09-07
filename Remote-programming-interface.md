@@ -53,12 +53,15 @@ Returns device identification string, which consist of:
 ```RFPA <version string>, built <fw build date>, id <id>, hv rev <hardware revision>```
 
 **Version string:**  
+
+
 | Name | Description |  
-|------|-------------|
-| main FW version | ```1.4.``` major software version  |
-| id | device identification number (4 bytes from CPU UUID)  |
-| build number | FW build date in julian format (```date +'%y%j'```)  |
-| commit hash | FW build hash from repo  |
+|------|-------------|  
+| main FW version | ```1.4.``` major software version |  
+| id | device identification number (4 bytes from CPU UUID) |  
+| build number | FW build date in julian format (```date +'%y%j'```) |
+| commit hash  | FW build hash from repo |    
+
 
 **Build date:**  
 FW build date in human readable format
