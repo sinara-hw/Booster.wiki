@@ -1,5 +1,3 @@
-# General info
-
 Booster provides a SCPI-like remote programming interface over Ethernet using a TCP server on port 5000. 
 
 - All commands must be terminated with a new line (`\n`) character
