@@ -34,7 +34,7 @@ Errors are as self-explanatory as possible, below are listed custom error messag
 [CHANnel:DIAGnostics?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#channeldiagnostics)  
 [MEASure:CURRent?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measurecurrent)  
 [MEASure:TEMPerature?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measuretemperature)  
-[MEASure:FORward?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measureforward)   
+[MEASure:OUTput?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface/_edit#measureoutput)   
 [MEASure:INput?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measureinput)  
 [MEASure:REVerse?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measurereverse)  
 [MEASure:FAN?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measurefan)  
@@ -105,6 +105,8 @@ Diagnostic command, returning whether channels are detected in device chassis. I
 
 ### `CHANnel:DIAGnostics?`  
 Returns diagnostic information and measurements about selected channel. Returned array contains:
+
+
 | Index | Value |
 |-------|-------|
 | 0 | channel detected |
@@ -119,6 +121,8 @@ Returns diagnostic information and measurements about selected channel. Returned
 | 9 | channel temperature |
 | 10 | Forward power readout (in dBm) |
 | 11 | Reflected power readout (in dBm) |
+
+
 ### Usage:  
 `chan:diag? 3` - return diagnostic info for channel 3
 
@@ -140,11 +144,11 @@ Returns the temperature measurement for a given channel.
 
 ---
 
-### `MEASure:FORward?`  
+### `MEASure:OUTput?`  
 Returns the measured output (forward) power for a given channel  
 ### Usage:  
-`meas:for? 3` - return output power for channel 3  
-`meas:for? all` - return an array with enabled channels output power  
+`meas:out? 3` - return output power for channel 3  
+`meas:out? all` - return an array with enabled channels output power  
 
 ---
 
