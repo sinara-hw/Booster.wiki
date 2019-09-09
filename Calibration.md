@@ -97,7 +97,23 @@ Example outputs:
 
 ## Input power detector calibration
 
-Connect the amplifier input to a 200MHz source at +3dBm, terminate its output.
+Connect the amplifier input to a 200MHz source, terminate its output. Termination is optional, since device won't connect RF switch during input power measurement.
 
-1. Set output interlock to safe level using the `intv <channel number> 30` (remember to set it back to the required value after calibration)
-2. Run `cal <channel number> 0`
+1. Adjust the input power to -20 dBm.
+2. Run `inpcal <channel number> 1 <p_out>`, where p_out is -20
+5. Adjust the input power to -5 dBm
+6. Run `inpcal <channel number> 2 <p_out>`, where p_out is -5
+
+Example output:
+1st step:
+```
+> inpcal 4 1 -20
+[input_cal] done, got 1-point cal val 407 pwr -20
+```
+
+2nd step, results are now saved to EEPROM.
+```
+> inpcal 4 2 -5
+[input_cal] done, got 2-point cal val 1226 pwr -5
+[input_cal] done, got power factors a=0.02 b=-27.45
+```
