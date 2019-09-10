@@ -50,7 +50,7 @@ When any interlock trips, the input RF is disconnected from the amplifier using 
 
 Once an interlock has tripped, it must be manually cleared to resume normal operation by: pressing the "interlock reset" button; the remote programming interface; or, by power-cycling Booster. Note that disabling a channel (via the remote interface or by pressing the `standby` button) does not reset interlocks or errors, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the LEDs will switch on again.
 
-Error conditions can only be cleared by power cycling Booster. The [troubleshooting][https://github.com/sinara-hw/Booster/wiki/Troubleshooting] section has information for debugging error conditions.
+Error conditions can only be cleared by power cycling Booster. The [troubleshooting](https://github.com/sinara-hw/Booster/wiki/Troubleshooting) section has information for debugging error conditions.
 
 ## Diagnostics
 
