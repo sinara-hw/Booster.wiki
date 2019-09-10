@@ -44,9 +44,13 @@ Booster uses the following interlocks to protect itself and the loads it drives 
   - software protection disables channel when temperature reaches 60 C
   - thermal switch cuts power to entire chassis at 80 C
 
-When any interlock trips, the input RF is disconnected from the amplifier using an internal RF switch. In case of an error condition, such as excessive temperature in the amplifier, the amplifier power stage is also shut down. Once an interlock has tripped, it must be manually cleared to resume normal operation, either by pressing the "interlock reset" button or via the remote programming interface. Note that disabling a channel (via the remote interface or by pressing the `standby` button) does not clear the interlock status, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the interlock LEDs switch on again. Power cycling booster clears all interlocks.
+Yellow LEDs on the front panel indicate that an RF power interlock has tripped, red LEDs indicate an error condition, such as over temperature or communication bus error. Booster's status can also be found using the remote programming interface.
 
-Yellow LEDs on the front panel indicate that an RF power interlock has tripped, red LEDs indicate an error condition, such as over temperature or communication bus error. The interlock status can also be found using the remote interface.
+When any interlock trips, the input RF is disconnected from the amplifier using an internal RF switch. In case of an error condition, such as excessive temperature in the amplifier, the amplifier power stage is also shut down. 
+
+Once an interlock has tripped, it must be manually cleared to resume normal operation by: pressing the "interlock reset" button; the remote programming interface; or, by power-cycling Booster. Note that disabling a channel (via the remote interface or by pressing the `standby` button) does not reset interlocks or errors, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the LEDs will switch on again.
+
+Error conditions can only be cleared by power cycling Booster. The [troubleshooting][https://github.com/sinara-hw/Booster/wiki/Troubleshooting] section has information for debugging error conditions.
 
 ## Diagnostics
 
