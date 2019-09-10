@@ -20,7 +20,7 @@ The specification below is somewhat pessimistic, detailed characterisation data 
 
 ## Features
 
-- Text-based SCPI Ethernet interface for monitoring and configuration
+- Ethernet interface for monitoring and configuration
 - Protection circuit shuts down individual channels in case: output power exceeds use-configurable threshold; reverse power overload; over temperature; channel failure.
 - Per-channel remote monitoring of: input, output forward and output reverse powers; temperature; current and voltage.
 - Remote shut down of individual channels via Ethernet
