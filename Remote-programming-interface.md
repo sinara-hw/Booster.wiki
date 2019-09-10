@@ -32,7 +32,7 @@ Errors are as self-explanatory as possible, below are listed custom error messag
 [CHANnel:DIAGnostics?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#channeldiagnostics)  
 [MEASure:CURRent?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measurecurrent)  
 [MEASure:TEMPerature?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measuretemperature)  
-[MEASure:OUTput?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface/_edit#measureoutput)   
+[MEASure:OUTput?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface/#measureoutput)   
 [MEASure:INput?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measureinput)  
 [MEASure:REVerse?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measurereverse)  
 [MEASure:FAN?](https://github.com/sinara-hw/Booster/wiki/Remote-programming-interface#measurefan)  
