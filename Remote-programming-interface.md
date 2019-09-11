@@ -51,22 +51,22 @@ Errors are as self-explanatory as possible, below are listed custom error messag
 Returns device identification string, which consist of:  
 ```RFPA <fw version>.<build number> <fw git hash>, built <fw build date>, id <id>, hw rev <hardware revision>```
 
-**fw version:**
+**fw version:**  
 main firmware version e.g. `v1.4`
 
-**build number:**
-FW build date in Julian format (```date +'%y%j'```)
+**build number:**  
+FW build date in Julian format (```date +'%y%j'```)  
 
-**fw git hash:**
+**fw git hash:**  
 Hash of the most recent commit in the [firmware repository](https://github.com/sinara-hw/booster-firmware) at the time of building.
 
-**fw build date:**
+**fw build date:**  
 Time of the build e.g. `Sep 5 2019 14:57:58`
 
-**id:**   
+**id:**  
 Device identification number (4 bytes from CPU UUID)  
 
-**wardware revision:**  
+**hardware revision:**  
 HW revision number read from hardware on the PCB (REV pins). e.g. `v1.4`
 
 ---
