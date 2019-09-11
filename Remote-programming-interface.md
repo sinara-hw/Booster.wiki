@@ -64,7 +64,7 @@ Time of the build e.g. `Sep 5 2019 14:57:58`
 Device identification number (4 bytes from CPU UUID)  
 
 **hardware revision:**  
-HW revision number read from the PCB REV pins e.g. `v1.4`
+HW revision number read from the PCB REV pins e.g. `1.4`
 
 ---
 
