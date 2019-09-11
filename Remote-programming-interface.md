@@ -6,6 +6,7 @@ Booster provides a SCPI-like remote programming interface over Ethernet using a 
   - Commands containing a `?` query Booster for information
   - Commands without a `?` are responded to with `OK`
   - In case of errors, the response is an error string
+  - Setter commands are blocking, and only return a response after the action has completed
 - Capital letters denote a part of the command that must be specified, lower case letters are optional. Commands are case insensitive. For example `INTERLOCK:POWER 0,-5`, `int:pow 0,-5` and `INT:POW 0,-5` are all equivalent
 
 # Errors
