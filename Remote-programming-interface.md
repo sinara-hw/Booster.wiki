@@ -52,7 +52,7 @@ Returns device identification string, which consist of:
 ```RFPA <fw version> <fw git hash>, built <fw build date>, id <device id>, hw rev <hardware revision>```
 
 **fw version:**  
-Main firmware version e.g. `v1.4`
+Main firmware version e.g. `1.4`
 
 **fw git hash:**  
 Hash of the most recent commit in the [firmware repository](https://github.com/sinara-hw/booster-firmware) at the time of building.
