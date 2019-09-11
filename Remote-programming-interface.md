@@ -49,13 +49,10 @@ Errors are as self-explanatory as possible, below are listed custom error messag
 
 ### `*IDN?`
 Returns device identification string, which consist of:  
-```RFPA <fw version>.<build number> <fw git hash>, built <fw build date>, id <id>, hw rev <hardware revision>```
+```RFPA <fw version> <fw git hash>, built <fw build date>, id <id>, hw rev <hardware revision>```
 
 **fw version:**  
 main firmware version e.g. `v1.4`
-
-**build number:**  
-FW build date in Julian format (```date +'%y%j'```)  
 
 **fw git hash:**  
 Hash of the most recent commit in the [firmware repository](https://github.com/sinara-hw/booster-firmware) at the time of building.
