@@ -128,7 +128,7 @@ Returns diagnostic information and measurements about selected channel. Returned
 ---
 
 ### `MEASure:CURRent?`    
-Returns the measured bias current for a given channel in amps.  
+Returns the measured bias current for a given channel in Amps.  
 ### Usage:  
 `meas:curr? 3` - return current for channel 3  
 `meas:curr? all` - return an array with enabled channels currents  
@@ -144,7 +144,7 @@ Returns the temperature measurement for a given channel.
 ---
 
 ### `MEASure:OUTput?`  
-Returns the measured output (forward) power for a given channel  
+Returns the measured output (forward) power for a given channel in dBm.
 ### Usage:  
 `meas:out? 3` - return output power for channel 3  
 `meas:out? all` - return an array with enabled channels output power  
@@ -152,7 +152,7 @@ Returns the measured output (forward) power for a given channel
 ---
 
 ### `MEASure:INput?`  
-Returns the measured input power for a given channel  
+Returns the measured input power for a given channel in dBm
 ### Usage:  
 `meas:in? 3` - return input power for channel 3  
 `meas:in? all` - return an array with enabled channels input power  
@@ -160,7 +160,7 @@ Returns the measured input power for a given channel
 ---
 
 ### `MEASure:REVerse?`  
-Returns the measured reverse power for a given channel  
+Returns the measured reverse power for a given channel in dBm
 ### Usage:  
 `meas:rev? 3` - return reverse power for channel 3  
 `meas:rev? all` - return an array with enabled channels reverse power  
