@@ -57,10 +57,11 @@ Returns device identification string, which consist of:
 | Name | Description |  
 |------|-------------|  
 | main FW version | ```1.4.``` major software version |  
-| id | device identification number (4 bytes from CPU UUID) |  
 | build number | FW build date in julian format (```date +'%y%j'```) |
 | commit hash  | FW build hash from repo |    
 
+**ID number:**   
+Device identification number (4 bytes from CPU UUID)  
 
 **Build date:**  
 FW build date in human readable format
