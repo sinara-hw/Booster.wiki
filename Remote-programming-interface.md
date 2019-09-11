@@ -118,6 +118,8 @@ Returns diagnostic information and measurements about selected channel. Returned
 | 9 | channel temperature |
 | 10 | Forward power readout (in dBm) |
 | 11 | Reflected power readout (in dBm) |
+| 12 | Input power readout (in dBm) |
+| 13 | Fan speed (in %) |
 
 
 ### Usage:  
