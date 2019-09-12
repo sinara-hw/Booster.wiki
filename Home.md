@@ -68,4 +68,6 @@ Booster's front panel houses two push switches:
 
 ## Installation
 
-By default, when Booster is turned on all channels are disabled. This behaviour can be changed using the [VCP](https://github.com/sinara-hw/Booster/wiki/VCP-interface) interface.
+By default, when Booster is turned on all channels are disabled. This behavior can be changed using the [VCP](https://github.com/sinara-hw/Booster/wiki/VCP-interface) interface.
+
+To find Booster's MAC address, use the [VCP](https://github.com/sinara-hw/Booster/wiki/VCP-interface) `macconfig` command.
