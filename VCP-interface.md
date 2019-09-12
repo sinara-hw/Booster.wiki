@@ -2,6 +2,8 @@ Booster provides a virtual COM (USB-serial) interface primarily used for debuggi
 
 The serial port operates at 115200k Baud (8n1).
 
+You can open a connection to the serial port using the python `miniterm` console by running `python -m serial.tools.miniterm <dev> 115200` where `<dev>` is the VCP address (typically `/dev/ttyACM0` on Linux or a `COM` on Windows). To find the device address, run `python -m serial.tools.list_ports -v` and look for a port with a description like `desc: STM32 Virtual ComPort in FS Mode`. Once you've connected to the device, use the `help` command to see a list of options.
+
 # Command help
 Type `help <command>` to print detailed help (if available)  
 
