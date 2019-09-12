@@ -372,3 +372,14 @@ I2C ERR         0       0       0       4       0       0       0       0
 ```
 
 ---
+
+### `i2creset`
+
+Performs i2c peripherial reset
+
+```
+> i2creset
+Resetting I2C bus
+```
+
+---
