@@ -360,3 +360,15 @@ Configure minimum fan level while channels are enabled
 ```
 
 ---
+
+### `i2cerr`
+
+Display i2c bus communication errors for each channel
+
+```
+> i2cerr
+                #0      #1      #2      #3      #4      #5      #6      #7
+I2C ERR         0       0       0       4       0       0       0       0
+```
+
+---
