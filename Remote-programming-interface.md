@@ -120,7 +120,8 @@ Returns diagnostic information and measurements about selected channel. Returned
 | 11 | Reflected power readout (in dBm) |
 | 12 | Input power readout (in dBm) |
 | 13 | Fan speed (in %) |
-
+| 14 | Error status |
+| 15 - 20 | 6 byte channel HWID |
 
 ### Usage:  
 `chan:diag? 3` - return diagnostic info for channel 3
