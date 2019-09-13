@@ -122,6 +122,7 @@ Returns diagnostic information and measurements about selected channel. Returned
 | 13 | Fan speed (in %) |
 | 14 | Error status |
 | 15 - 20 | 6 byte channel HWID |
+| 21 | I2C bus error count |
 
 ### Usage:  
 `chan:diag? 3` - return diagnostic info for channel 3
