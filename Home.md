@@ -6,7 +6,7 @@ Booster is currently available commercially from two suppliers: TechnoSystem and
 
 ## Overview
 
-The specification below is somewhat pessimistic, detailed characterisation data can be found spread among various issues. To do: sort data and post here!
+The specification below is somewhat pessimistic, detailed characterisation data can be found spread among various [issues](https://github.com/sinara-hw/Booster/issues?utf8=%E2%9C%93&q=is%3Aissue). (_To do: sort data and post here!_)
 
 - **Bandwidth**: 40MHz to 500MHz
 - **P1db**: 36dBm min
