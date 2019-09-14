@@ -124,6 +124,8 @@ Returns diagnostic information and measurements about selected channel. Returned
 | 15 - 20 | 6 byte channel HWID |
 | 21 | I2C bus error count |
 
+NB the fan speed is global to for the chassis, all other readings are for the selected channel only.
+
 ### Usage:  
 `chan:diag? 3` - return diagnostic info for channel 3
 
