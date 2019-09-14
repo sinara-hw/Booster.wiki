@@ -73,3 +73,5 @@ By default, when Booster is turned on all channels are disabled. This behavior c
 To find Booster's MAC address, use the [VCP](https://github.com/sinara-hw/Booster/wiki/VCP-interface) `macconfig` command.
 
 The minimum fan level can be configured via the [VCP](https://github.com/sinara-hw/Booster/wiki/VCP-interface) `fanlevel` command. Setting the minimum fan speed lower reduces the noise from Booster, but can lead to larger thermal fluctuations during warm-up, since the fans won't turn on until the chassis starts to heat up.
+
+It's worth making a note of the device status, e.g. using the [VCP](https://github.com/sinara-hw/Booster/wiki/VCP-interface) `start` command when it first arrives. Watch out for any of the current draws being significantly different to the others (29V should be approx 50mA with no RF, 6V should be approx 250mA).
