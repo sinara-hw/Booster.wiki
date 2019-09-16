@@ -1,8 +1,9 @@
 Booster is an eight channel RF power amplifier, providing up to 5W of RF between 40MHz and 500MHz. Mounted in a compact 2U high 19'' chassis, it is optimised for low cost and low power consumption, while providing good RF performance. It provides full interlocking and logging via a flexible ethernet-based remote interface.
 
-Booster is currently available commercially from two suppliers: TechnoSystem and [Creotech](mailto:sales@creotech.pl).
+Booster is currently available commercially from two suppliers: [TechnoSystem](mailto:pkozakiewicz@technosystem.com.pl) and [Creotech](mailto:sales@creotech.pl).
 
 ![Booster v1.3 produced by Croetech](./images/creotech_v1.3.jpg)
+![Booster v1.4 produced by TechnoSystem](./images/technosystem_v1.4.jpg)
 
 ## Overview
 
@@ -46,7 +47,7 @@ Booster uses the following interlocks to protect itself and the loads it drives 
 
 Yellow LEDs on the front panel indicate that an RF power interlock has tripped, red LEDs indicate an error condition, such as over temperature or communication bus error. Booster's status can also be found using the remote programming interface.
 
-When any interlock trips, the input RF is disconnected from the amplifier using an internal RF switch. In case of an error condition, such as excessive temperature in the amplifier, the amplifier power stage is also shut down. 
+When any interlock trips, the input RF is disconnected from the amplifier using an internal RF switch. In case of an error condition, such as excessive temperature in the amplifier, the amplifier power stage is also shut down.
 
 Once an interlock has tripped, it must be manually cleared to resume normal operation by: pressing the "interlock reset" button; the remote programming interface; or, by power-cycling Booster. Note that disabling a channel (via the remote interface or by pressing the `standby` button) does not reset interlocks or errors, despite the fact that the OVERLOAD and ERROR LEDs turn off as long as the channel remains in standby. Once the channel is re-enabled, the LEDs will switch on again.
 
