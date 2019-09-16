@@ -3,7 +3,7 @@ Booster is an eight channel RF power amplifier, providing up to 5W of RF between
 Booster is currently available commercially from two suppliers: [TechnoSystem](mailto:pkozakiewicz@technosystem.com.pl) and [Creotech](mailto:sales@creotech.pl).
 
 ![Booster v1.3 produced by Croetech](./images/creotech_v1.3.jpg)
-![Booster v1.4 produced by TechnoSystem](./images/technosystem_v1.4.jpg)
+![Booster v1.3 produced by TechnoSystem](./images/technosystem_v1.3.jpg)
 
 ## Overview
 
