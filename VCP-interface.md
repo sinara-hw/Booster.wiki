@@ -352,7 +352,7 @@ Configure powering channels after boot. `0` means that channels won't be enabled
 
 ### `fanlevel`
 
-Configure minimum fan level while channels are enabled
+Configure minimum fan level (in %) while any channels are enabled. When all channels are off, the fans are turned off. The actual fan level is determined by a control loop, which attempts to stabilize the temperature inside Booster. Fan levels below 15% result in the fans being turned off completely, since the fans themselves do not work well at such low speeds.
 
 ```
 > fanlevel 30 
