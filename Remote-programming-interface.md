@@ -109,7 +109,7 @@ Returns diagnostic information and measurements about selected channel. Returned
 | 0 | channel detected |
 | 1 | channel enabled |
 | 2 | output interlock |
-| 3 | input interlock |
+| 3 | unused |
 | 4 | ADC voltage ch 1 (FWD power) |
 | 5 | ADC voltage ch 2 (RFL power) |
 | 6 | 29V current reading |
