@@ -76,3 +76,7 @@ To find Booster's MAC address, use the [VCP](https://github.com/sinara-hw/Booste
 The minimum fan level can be configured via the [VCP](https://github.com/sinara-hw/Booster/wiki/VCP-interface) `fanlevel` command. Setting the minimum fan speed lower reduces the noise from Booster, but can lead to larger thermal fluctuations during warm-up, since the fans won't turn on until the chassis starts to heat up.
 
 It's worth making a note of the device status, e.g. using the [VCP](https://github.com/sinara-hw/Booster/wiki/VCP-interface) `start` command when it first arrives. Watch out for any of the current draws being significantly different to the others (29V should be approx 50mA with no RF, 6V should be approx 250mA).
+
+## Change Logs 
+- [v1.4rc1](https://github.com/sinara-hw/Booster/issues/209) and [here](https://github.com/sinara-hw/Booster/issues/181)
+- [v1.4rc2](https://github.com/sinara-hw/Booster/issues/209)
