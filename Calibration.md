@@ -24,7 +24,7 @@ Example output from bias current calibration:
 
 ## Output Forward Power Interlock and Diagnostics Calibration
 
-Connect the amplifier input to a 200MHz source, terminate its output.
+Connect the amplifier input to a 200MHz source, connect calibrated power meter to its output.
 
 1. Adjust the input power until the output power is approximately 23 dBm
 2. Run `intcal <channel number> 1 <p_out>` where `<p_out>` it the actual output power (e.g. `intcal 0 1 23.2` for 23.2 dBm output power when calibrating channel 0)
