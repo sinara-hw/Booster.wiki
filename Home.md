@@ -11,6 +11,8 @@ Booster is currently available from [TechnoSystem](mailto:pkozakiewicz@technosys
 ![Booster v1.3 produced by Croetech](./images/creotech_v1.3.jpg)
 ![Booster v1.3 produced by TechnoSystem](./images/technosystem_v1.3.jpg)
 
+[![Booster-NGFW Telemetry](https://user-images.githubusercontent.com/1338946/92946932-9ce7f200-f457-11ea-9d37-c9e32962e6a6.png)](https://user-images.githubusercontent.com/1338946/92946932-9ce7f200-f457-11ea-9d37-c9e32962e6a6.png)
+
 ## Overview
 
 The specification below is somewhat pessimistic, detailed characterisation data can be found spread among various [issues](https://github.com/sinara-hw/Booster/issues?utf8=%E2%9C%93&q=is%3Aissue). (_To do: sort data and post here!_)
