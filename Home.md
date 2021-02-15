@@ -1,4 +1,4 @@
-Booster is an eight channel RF power amplifier, providing up to 5W of RF between 40MHz and 500MHz. Mounted in a compact 2U high 19'' chassis, it is optimised for low cost and low power consumption, while providing good RF performance. It provides full interlocking and logging via a flexible ethernet-based remote interface.
+Booster is an eight channel RF power amplifier, providing several Watt of RF between 40MHz and 500MHz. Mounted in a compact 2U high 19'' chassis, it is optimised for low cost and low power consumption, while providing good RF performance. It provides full interlocking and logging via a flexible ethernet-based remote interface.
 
 Design files (schematics, PCB layouts, BOMs) can be found at [Booster/releases](https://github.com/sinara-hw/Booster/releases).  The mechanical parts have their own repository at [booster-mech](https://github.com/sinara-hw/booster-mech).
 
@@ -15,7 +15,10 @@ Booster is currently available from [TechnoSystem](mailto:pkozakiewicz@technosys
 
 ## Overview
 
-The specification below is somewhat pessimistic, detailed characterisation data can be found spread among various [issues](https://github.com/sinara-hw/Booster/issues?utf8=%E2%9C%93&q=is%3Aissue). (_To do: sort data and post here!_)
+Detailed characterisation data can be found spread among various [issues](https://github.com/sinara-hw/Booster/issues?utf8=%E2%9C%93&q=is%3Aissue). (_To do: sort data and post here!_)
+
+<!-- 
+These are outdated three year old design wishlist items from the time before the first design was complete and before any hardware existed.
 
 - **Bandwidth**: 40MHz to 500MHz
 - **P1db**: 36dBm min
@@ -26,6 +29,7 @@ The specification below is somewhat pessimistic, detailed characterisation data 
 - **Input/output VSWR**: 1.5:1 max
 - **Power supply**: 100VAC-240VAC, 50Hz-60Hz
 - **Total power efficiency**: >35% at 1dB saturation from mains to RF
+-->
 
 ## Features
 
