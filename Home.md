@@ -1,5 +1,10 @@
 Booster is an eight channel RF power amplifier, providing several Watt of RF between 40MHz and 500MHz. Mounted in a compact 2U high 19'' chassis, it is optimised for low cost and low power consumption, while providing good RF performance. It provides full interlocking and logging via a flexible ethernet-based remote interface.
 
+Booster is offered in two variants:
+
+* **Booster** optimized for high efficiency
+* **Booster-HL** optimized for high linearity. It offers the second harmonic at -40dBm level.
+
 Design files (schematics, PCB layouts, BOMs) can be found at [Booster/releases](https://github.com/sinara-hw/Booster/releases).  The mechanical parts have their own repository at [booster-mech](https://github.com/sinara-hw/booster-mech).
 
 The legacy firmware has its own repository at [booster-firmware](https://github.com/sinara-hw/booster-firmware).
