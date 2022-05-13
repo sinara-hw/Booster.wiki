@@ -3,7 +3,7 @@ Booster is an eight channel RF power amplifier, providing several Watt of RF bet
 Booster is offered in two variants:
 
 * **Booster** optimized for high efficiency
-* **Booster-HL** optimized for high linearity. It offers the second harmonic at -40dBm level.
+* **Booster-HL** optimized for high linearity. It offers the second harmonic at -40dBc level.
 
 Design files (schematics, PCB layouts, BOMs) can be found at [Booster/releases](https://github.com/sinara-hw/Booster/releases).  The mechanical parts have their own repository at [booster-mech](https://github.com/sinara-hw/booster-mech).
 
